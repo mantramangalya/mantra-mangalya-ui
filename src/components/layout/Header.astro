@@ -45,10 +45,25 @@ const links = navigation.map((item) => ({
       {t.common.menu}
     </button>
   </div>
-  <div class="torana" aria-hidden="true"></div>
 </header>
+<div class="torana" aria-hidden="true"></div>
 
 <style>
+  header {
+    position: sticky;
+    z-index: 6;
+    top: 0;
+    border-bottom: 3px solid var(--maroon);
+    background: var(--paper);
+  }
+
+  /* A sideways phone has too little height to give some away. */
+  @media (max-height: 30rem) {
+    header {
+      position: static;
+    }
+  }
+
   .bar {
     display: flex;
     align-items: center;
@@ -112,12 +127,12 @@ const links = navigation.map((item) => ({
   .torana {
     height: 54px;
     background: url('@/assets/images/brand/torana.svg') repeat-x center top;
-    border-top: 3px solid var(--maroon);
   }
 
   @media (max-width: 63.99rem) {
     .bar {
       gap: 0.6rem;
+      min-height: 4.25rem;
     }
 
     .brand {

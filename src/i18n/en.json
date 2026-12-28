@@ -18,7 +18,9 @@
     "onThisPage": "On this page",
     "viewFull": "Full view",
     "download": "Download image",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "readMore": "Read more",
+    "showLess": "Show less"
   },
   "about": {
     "description": "A complete introduction to Kuvempu's universal wedding tradition",
@@ -44,19 +46,33 @@
     "consent": "Your contact number and email will be used only to contact you with guidance. They will never be used anywhere else or for any other purpose.",
     "sending": "Sending…",
     "phoneHint": "10-digit mobile number",
-    "placeHint": "Select your district"
+    "placeHint": "Select your district",
+    "sendAnother": "Send another query",
+    "readAbout": "Read about Mantra Mangalya"
   },
   "query": {
     "title": "Send your query",
     "submit": "Submit",
-    "success": "Thank you! Your query has been submitted and a confirmation email has been sent. We will get back to you soon.",
+    "success": {
+      "title": "Thank you! We have received your query.",
+      "steps": [
+        "We usually reply within 2 to 3 hours.",
+        "A confirmation email has been sent to {email}. If you cannot see it, check your spam folder."
+      ]
+    },
     "failure": "Sorry, we could not submit your query. Please try again or email us."
   },
   "callback": {
     "title": "Request a call back",
     "help": "What help you need?",
     "submit": "Request call back",
-    "success": "Thank you! Your request has been received. We will call you back soon.",
+    "success": {
+      "title": "Thank you! We have received your request.",
+      "steps": [
+        "We usually call back within 2 to 3 hours.",
+        "We will call you on {phone}. If this number is wrong, please send a new request."
+      ]
+    },
     "failure": "Sorry, we could not send your request. Please try again later."
   },
   "errors": {

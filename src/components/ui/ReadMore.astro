@@ -1,0 +1,50 @@
+---
+/** On phones, shows the start of a long section with a "Read more" button. Elsewhere it shows everything. */
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDictionary(Astro.props.locale);
+---
+
+<div class="more" data-more>
+  <div class="content">
+    <slot />
+  </div>
+  <button
+    class="button button-quiet"
+    type="button"
+    aria-expanded="false"
+    data-more-label={t.common.readMore}
+    data-less-label={t.common.showLess}
+  >
+    {t.common.readMore}
+  </button>
+</div>
+
+<script>
+  import '@/scripts/read-more';
+</script>
+
+<style>
+  button {
+    display: none;
+  }
+
+  /* Decided in CSS so nothing jumps while loading, and all text shows if scripts are off. */
+  @media screen and (max-width: 47.99rem) and (scripting: enabled) {
+    button {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--paper);
+    }
+
+    .more:not([data-open]) .content {
+      max-height: 20rem;
+      overflow: clip;
+      mask-image: linear-gradient(#000 65%, transparent);
+    }
+  }
+</style>

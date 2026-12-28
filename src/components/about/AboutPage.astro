@@ -6,6 +6,7 @@ import kuvempu from '@/assets/images/about/kuvempu.webp';
 import invitation from '@/assets/images/about/tejaswi-rajeshwari-maduve-invitation.webp';
 import weddingPhoto from '@/assets/images/about/tejaswi-rajeshwari-maduve.webp';
 import Photo from '@/components/ui/Photo.astro';
+import ReadMore from '@/components/ui/ReadMore.astro';
 import PhotoViewer from '@/components/ui/PhotoViewer.astro';
 import { getDictionary, localePath, type Locale } from '@/i18n';
 import Section from './Section.astro';
@@ -99,17 +100,21 @@ const sections = [
     <div class="words-text">
       <h2>{about.quote.title}</h2>
       <p>{about.quote.intro}</p>
-      <blockquote>{about.quote.text}</blockquote>
+      <ReadMore locale={locale}>
+        <blockquote>{about.quote.text}</blockquote>
+      </ReadMore>
     </div>
   </div>
 </section>
 
 <Section id="origin" title={about.origin.title}>
-  <div class="prose">
-    {about.origin.paragraphs.map((p) => (
-      <p>{p}</p>
-    ))}
-  </div>
+  <ReadMore locale={locale}>
+    <div class="prose">
+      {about.origin.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+  </ReadMore>
 </Section>
 
 <Section id="first" title={about.firstWedding.title}>
@@ -122,26 +127,30 @@ const sections = [
     width={400}
     sizes="(min-width: 64rem) 24rem, 92vw"
   />
-  <div class="prose">
-    {about.firstWedding.paragraphs.map((p) => (
-      <p>{p}</p>
-    ))}
-  </div>
+  <ReadMore locale={locale}>
+    <div class="prose">
+      {about.firstWedding.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+  </ReadMore>
 </Section>
 
 <section class="sayings" id="quotes">
   <div class="wrap">
     <h2>{about.quotes.title}</h2>
-    <ul>
-      {quotes.map(({ data }) => (
-        <li>
-          <figure>
-            <blockquote>{data.text[locale]}</blockquote>
-            <figcaption>{data.author[locale]}</figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
+    <ReadMore locale={locale}>
+      <ul>
+        {quotes.map(({ data }) => (
+          <li>
+            <figure>
+              <blockquote>{data.text[locale]}</blockquote>
+              <figcaption>{data.author[locale]}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </ReadMore>
   </div>
 </section>
 

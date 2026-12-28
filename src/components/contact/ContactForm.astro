@@ -6,7 +6,7 @@
 import { districts, outsideKarnataka } from '@/config/districts';
 import { site } from '@/config/site';
 import { topics } from '@/config/topics';
-import { getDictionary, type Locale } from '@/i18n';
+import { getDictionary, localePath, type Locale } from '@/i18n';
 import Field from './Field.astro';
 
 interface Props {
@@ -44,7 +44,7 @@ const text = {
     </a>
   </nav>
 
-  <h2 id="form-title" aria-live="polite">
+  <h2 id="form-title" aria-live="polite" tabindex="-1">
     {t.query.title}
   </h2>
 
@@ -121,6 +121,18 @@ const text = {
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </noscript>
   </form>
+
+  <div class="done" id="form-done" hidden>
+    <ul data-steps></ul>
+    <div class="actions">
+      <button class="button" type="button" data-again>
+        {t.form.sendAnother}
+      </button>
+      <a class="button button-quiet" href={localePath('/about/', locale)}>
+        {t.form.readAbout}
+      </a>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -128,6 +140,12 @@ const text = {
 </script>
 
 <style>
+  /* Added by the browser script, so the style has to reach it. */
+  [data-steps] :global(li) {
+    margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
   .switch {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -179,18 +197,34 @@ const text = {
     min-width: 12rem;
   }
 
+  form[hidden] {
+    display: none;
+  }
+
+  h2:focus {
+    outline: none;
+  }
+
+  .done {
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-left: 5px solid var(--leaf);
+    background: #eaf4ec;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
   .status:empty {
     display: none;
   }
 
   .status {
     padding: 0.8rem 1rem;
-    border-left: 5px solid var(--leaf);
-    background: #eaf4ec;
-  }
-
-  .status[data-state='failure'] {
-    border-color: var(--error);
+    border-left: 5px solid var(--error);
     background: #fdeceb;
   }
 </style>

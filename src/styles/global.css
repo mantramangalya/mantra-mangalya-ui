@@ -30,7 +30,8 @@
 }
 
 html {
-  scroll-padding-top: 1.5rem;
+  /* Keeps headings clear of the header, which stays at the top. */
+  scroll-padding-top: 6.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -103,10 +104,6 @@ textarea {
 :focus-visible {
   outline: 3px solid var(--marigold);
   outline-offset: 3px;
-}
-
-:target {
-  scroll-margin-top: 1.5rem;
 }
 
 .wrap {

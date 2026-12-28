@@ -21,6 +21,7 @@ function setup(form: HTMLFormElement) {
   const trap = form.querySelector<HTMLInputElement>('[name="website"]')!;
   const topic = form.querySelector<HTMLSelectElement>('#topic')!;
   const messageLabel = form.querySelector<HTMLElement>('label[for="message"] [data-label]')!;
+  const done = document.querySelector<HTMLElement>('#form-done')!;
   const fields = [...form.querySelectorAll<Field>('[data-rule]')];
 
   const defaultTopic = topic.options[0].value;
@@ -30,9 +31,9 @@ function setup(form: HTMLFormElement) {
   const wrapper = (field: Field) => field.closest<HTMLElement>('.field')!;
   const visibleFields = () => fields.filter((field) => !wrapper(field).hidden);
 
-  const showStatus = (state: 'success' | 'failure' | '', message = '') => {
-    status.dataset.state = state;
+  const showFailure = (message: string) => {
     status.textContent = message;
+    status.focus();
   };
 
   const showError = (field: Field, message: string) => {
@@ -65,9 +66,26 @@ function setup(form: HTMLFormElement) {
       else link.removeAttribute('aria-current');
     });
     fields.forEach((field) => showError(field, ''));
-    showStatus('');
+    status.textContent = '';
+    done.hidden = true;
+    form.hidden = false;
     // Changing language keeps the same version open.
     if (languageLink) languageLink.hash = kind;
+  };
+
+  /** Replaces the form with what happens next. */
+  const showSuccess = (version: VersionText, values: Record<string, string>) => {
+    heading.textContent = version.success.title;
+    done.querySelector('[data-steps]')!.replaceChildren(
+      ...version.success.steps.map((step) => {
+        const item = document.createElement('li');
+        item.textContent = step.replace(/\{(\w+)\}/g, (_, name: string) => values[name] ?? '');
+        return item;
+      }),
+    );
+    form.hidden = true;
+    done.hidden = false;
+    heading.focus();
   };
 
   const followAddress = () => {
@@ -79,6 +97,15 @@ function setup(form: HTMLFormElement) {
   };
 
   window.addEventListener('hashchange', followAddress);
+  switches.forEach((link) =>
+    link.addEventListener('click', () => {
+      if (!done.hidden) showVersion();
+    }),
+  );
+  done.querySelector('[data-again]')!.addEventListener('click', () => {
+    showVersion();
+    topic.focus();
+  });
   topic.addEventListener('change', () => {
     history.replaceState(null, '', `#${formKind(topic.value)}`);
     showVersion();
@@ -98,7 +125,7 @@ function setup(form: HTMLFormElement) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (sending) return;
-    showStatus('');
+    status.textContent = '';
 
     const invalid = visibleFields().filter((field) => !check(field));
     if (invalid.length) {
@@ -109,7 +136,7 @@ function setup(form: HTMLFormElement) {
     const sentTopic = topic.value;
     const version = text[formKind(sentTopic)];
     if (trap.value) {
-      showStatus('failure', version.failure);
+      showFailure(version.failure);
       return;
     }
 
@@ -125,7 +152,7 @@ function setup(form: HTMLFormElement) {
       form.reset();
       topic.value = sentTopic;
       showVersion();
-      showStatus('success', version.success);
+      showSuccess(version, values);
     } else {
       button.textContent = text[formKind(topic.value)].submit;
       const reasons = {
@@ -133,9 +160,8 @@ function setup(form: HTMLFormElement) {
         offline: text.errors.offline,
         unavailable: text.errors.serviceDown,
       };
-      showStatus('failure', reasons[result]);
+      showFailure(reasons[result]);
     }
-    status.focus();
   });
 
   followAddress();
