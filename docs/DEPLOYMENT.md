@@ -29,13 +29,13 @@ The name must match `name` in `wrangler.jsonc`. The site then opens at `https://
 - Send one query and one call back request, check both rows in the Google Sheet, then delete them.
 - Check that the confirmation email arrives.
 
-## Move mantramangalya.in here
+## Domain
 
-All pages are rebuilt. Before moving the domain, check every page on the workers.dev address, and make sure the messages from the Google Sheet show on Community.
+DNS for mantramangalya.in is managed in Cloudflare. The domain stays registered at Hostinger.
 
-1. In `src/config/site.ts`, set `allowSearchEngines` to `true` and `analytics.enabled` to `true`.
-2. Move the domain's DNS to Cloudflare and add it to this Worker as a custom domain.
-3. In Google Search Console, submit `https://mantramangalya.in/sitemap-index.xml` and ask Google to index the Home page again. Google then starts to pick up the picture of Kuvempu; this can take days or weeks.
+- `mantramangalya.in` and `www` are custom domains of the `mantra-mangalya-ui` Worker.
+- `admin` points to GitHub Pages and must stay "DNS only".
+- Search engine listing and visitor counts are switched on in `src/config/site.ts`.
 
 ## Email wording
 
