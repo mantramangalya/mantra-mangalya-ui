@@ -70,7 +70,7 @@ Messages from couples and other people are in the **CommunityMessages** tab of t
 If only one language is filled in, both languages show it. The couple photos at the top of the page
 are the files in `src/assets/images/couples/`.
 
-The backend part is in `docs/apps-script/community-messages.gs`.
+The Apps Script backend sends them to the website with `?action=messages`.
 
 ## Change the Home page
 
