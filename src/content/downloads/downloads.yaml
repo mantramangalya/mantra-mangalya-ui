@@ -42,20 +42,6 @@
     - file: invitations/sample-mm-invitation-3.webp
       title: { kn: ಮಾದರಿ 3, en: Sample 3 }
 
-- id: book
-  layout: list
-  title:
-    kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಪುಸ್ತಕ
-    en: Mantra Mangalya book
-  items:
-    # Opens the copy on the current website. Not stored here until permission to share it is confirmed.
-    - url: https://mantramangalya.in/data/kuvempu-mantra-mangalya-book.pdf
-      size: 5.3 MB
-      preview: ../images/about/mantra-mangalya-book.webp
-      title:
-        kn: ಕುವೆಂಪು ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಪುಸ್ತಕ
-        en: Kuvempu Mantra Mangalya book
-
 - id: photos
   layout: grid
   title:
