@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+import PhotoViewer from '@/components/ui/PhotoViewer.astro';
+import { getDictionary, localePath, type Locale } from '@/i18n';
+import DownloadItem from './DownloadItem.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const groups = (await getCollection('downloads')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="wrap">
+  <header>
+    <h1>{t.nav.downloads}</h1>
+    <nav aria-label={t.common.onThisPage}>
+      <ul>
+        {groups.map(({ id, data }) => (
+          <li>
+            <a href={`#${id}`}>{data.title[locale]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+
+  {groups.map(({ id, data }) => (
+    <section id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>{data.title[locale]}</h2>
+      {data.note && (
+        <p class="note">
+          {data.note[locale]}
+          {data.contactLink && (
+            <>
+              {' '}
+              <a href={localePath('/contact/#query', locale)}>{t.downloads.contact}</a>
+            </>
+          )}
+        </p>
+      )}
+      <ul class={data.layout}>
+        {data.items.map((item) => (
+          <DownloadItem item={item} layout={data.layout} locale={locale} />
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<PhotoViewer locale={locale} />
+
+<style>
+  header {
+    padding-top: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--maroon);
+    border-radius: 4px;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: var(--petal);
+  }
+
+  section {
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  section:last-of-type {
+    padding-bottom: 2rem;
+  }
+
+  .note {
+    max-width: 42rem;
+    margin-top: 0.35rem;
+    color: var(--ink-soft);
+  }
+
+  section > ul {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 48rem) {
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

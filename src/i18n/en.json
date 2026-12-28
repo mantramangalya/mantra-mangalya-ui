@@ -107,5 +107,10 @@
   "notFound": {
     "title": "This page was not found",
     "link": "Go to the About page"
+  },
+  "downloads": {
+    "description": "Marriage code, invitations, book, portraits and logo",
+    "download": "Download",
+    "contact": "Contact us"
   }
 }

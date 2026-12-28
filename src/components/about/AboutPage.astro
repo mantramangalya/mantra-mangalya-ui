@@ -20,7 +20,7 @@ const t = getDictionary(locale);
 const entry = await getEntry('about', locale);
 if (!entry) throw new Error(`src/content/about/${locale}.yaml is missing`);
 const about = entry.data;
-const quotes = await getCollection('quotes');
+const quotes = (await getCollection('quotes')).sort((a, b) => a.data.order - b.data.order);
 const contact = localePath('/contact/', locale);
 
 // These ids are used in links from other pages (for example /about/#first). Keep them unchanged.

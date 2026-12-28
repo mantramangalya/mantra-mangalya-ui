@@ -1,0 +1,97 @@
+# Files on the Downloads page, in the order shown.
+# To add one: put the file in src/assets/downloads/<folder>/, then copy a block under "items" and edit it.
+# "file" is the path inside src/assets/downloads. Images are previewed automatically;
+# other files need a "preview" picture. The group ids are used in links, so keep them unchanged.
+
+- id: code-formats
+  layout: list
+  title:
+    kn: ವಿವಾಹ ಸಂಹಿತೆ ಮಾದರಿಗಳು
+    en: Marriage code templates
+  note:
+    kn: ಹೆಸರುಗಳನ್ನು ತುಂಬಿ, ಮುದ್ರಿಸಿ, ಮದುವೆಯ ದಿನ ಓದಬಹುದು.
+    en: Fill in the names, print it, and read it on the wedding day.
+  items:
+    - file: templates/mm-marriage-code-format-1.docx
+      preview: templates/preview-1.webp
+      title:
+        kn: ಸಂಹಿತೆ ಮಾದರಿ 1
+        en: Template 1
+      detail:
+        kn: ಮುಖಪುಟ ಸಹಿತ, 5 ಪುಟಗಳು
+        en: 5 pages, with a cover page
+    - file: templates/mm-marriage-code-format-2.docx
+      preview: templates/preview-2.webp
+      title:
+        kn: ಸಂಹಿತೆ ಮಾದರಿ 2
+        en: Template 2
+      detail:
+        kn: ಚಿಕ್ಕ ಮಾದರಿ, 2 ಪುಟಗಳು
+        en: Shorter version, 2 pages
+
+- id: invitations
+  layout: grid
+  title:
+    kn: ಮದುವೆ ಆಮಂತ್ರಣ ಪತ್ರಿಕೆ ಮಾದರಿಗಳು
+    en: Sample invitations
+  items:
+    - file: invitations/sample-mm-invitation-1.webp
+      title: { kn: ಮಾದರಿ 1, en: Sample 1 }
+    - file: invitations/sample-mm-invitation-2.webp
+      title: { kn: ಮಾದರಿ 2, en: Sample 2 }
+    - file: invitations/sample-mm-invitation-3.webp
+      title: { kn: ಮಾದರಿ 3, en: Sample 3 }
+
+- id: book
+  layout: list
+  title:
+    kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಪುಸ್ತಕ
+    en: Mantra Mangalya book
+  items:
+    # Opens the copy on the current website. Not stored here until permission to share it is confirmed.
+    - url: https://mantramangalya.in/data/kuvempu-mantra-mangalya-book.pdf
+      size: 5.3 MB
+      preview: ../images/about/mantra-mangalya-book.webp
+      title:
+        kn: ಕುವೆಂಪು ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಪುಸ್ತಕ
+        en: Kuvempu Mantra Mangalya book
+
+- id: photos
+  layout: grid
+  title:
+    kn: ಮಹನೀಯರ ಚಿತ್ರಗಳು
+    en: Portraits of great personalities
+  note:
+    kn: ವೇದಿಕೆ, ಫೋಟೋ ಫ್ರೇಮ್, ಬ್ಯಾನರ್ ಮತ್ತು ಆಮಂತ್ರಣ ಪತ್ರಿಕೆಗಳಿಗಾಗಿ. ಇನ್ನೂ ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಚಿತ್ರಗಳು ಬೇಕಿದ್ದರೆ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.
+    en: For the stage, photo frames, banners and invitations. Contact us if you need higher quality.
+  contactLink: true
+  items:
+    - file: portraits/kuvempu-1.webp
+      title: { kn: ಕುವೆಂಪು 1, en: Kuvempu 1 }
+    - file: portraits/kuvempu-2.webp
+      title: { kn: ಕುವೆಂಪು 2, en: Kuvempu 2 }
+    - file: portraits/kuvempu-3.webp
+      title: { kn: ಕುವೆಂಪು 3, en: Kuvempu 3 }
+    - file: portraits/tejaswi.webp
+      title: { kn: ತೇಜಸ್ವಿ 1, en: Tejaswi 1 }
+    - file: portraits/tejaswi-1.webp
+      title: { kn: ತೇಜಸ್ವಿ 2, en: Tejaswi 2 }
+    - file: portraits/tejaswi-2.webp
+      title: { kn: ತೇಜಸ್ವಿ 3, en: Tejaswi 3 }
+    - file: portraits/basavanna.webp
+      title: { kn: ಬಸವಣ್ಣ, en: Basavanna }
+    - file: portraits/buddha.webp
+      title: { kn: ಬುದ್ಧ, en: Buddha }
+    - file: portraits/ambedkar.webp
+      title: { kn: ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್, en: Dr. B. R. Ambedkar }
+
+- id: logo
+  layout: grid
+  title:
+    kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಲೋಗೋ
+    en: Mantra Mangalya logo
+  items:
+    - file: logos/mm-logo-1.webp
+      title: { kn: ಲೋಗೋ, en: Logo }
+    - file: logos/mm-logo-2.webp
+      title: { kn: ಹೆಸರಿನೊಂದಿಗೆ ಲೋಗೋ, en: Logo with name }

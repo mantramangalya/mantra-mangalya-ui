@@ -6,7 +6,7 @@ export const navigation = [
   { id: 'home', path: '/', rebuilt: false },
   { id: 'about', path: '/about/', rebuilt: true },
   { id: 'guidance', path: '/guidance/', rebuilt: false },
-  { id: 'downloads', path: '/downloads/', rebuilt: false },
+  { id: 'downloads', path: '/downloads/', rebuilt: true },
   { id: 'community', path: '/community/', rebuilt: false },
   { id: 'contact', path: '/contact/', rebuilt: true },
 ] as const;

@@ -38,6 +38,13 @@ In `src/content/quotes/quotes.yaml`, copy a whole block and give it a new `id`:
 
 Upload the new photo to `src/assets/images/about/` with the **same file name** as the old one. Sizes for phones and computers are made during the build, and location data is left out of the published copies. The original stays in the repository, so remove location data first if the repository is public.
 
+## Add a file to Downloads
+
+1. Upload it to a folder inside `src/assets/downloads/`.
+2. In `src/content/downloads/downloads.yaml`, copy a block under `items` and change the file name and titles.
+
+Images get a preview automatically. For Word and PDF files, also upload a small picture and name it under `preview`.
+
 ## Change a label, button or message
 
 Edit `src/i18n/kn.json` and `src/i18n/en.json`. Both files need the same entries.
