@@ -1,0 +1,31 @@
+---
+/** Button for a list whose later groups carry data-later="1", "2" and so on. */
+interface Props {
+  /** id of the list. */
+  list: string;
+  label: string;
+}
+
+const { list, label } = Astro.props;
+---
+
+<button class="button button-quiet" type="button" data-show-more={list} aria-controls={list}>
+  {label}
+</button>
+
+<script>
+  import '@/scripts/show-more';
+</script>
+
+<style>
+  button {
+    display: none;
+    margin-top: 1.25rem;
+  }
+
+  @media (scripting: enabled) {
+    button:not([hidden]) {
+      display: inline-block;
+    }
+  }
+</style>

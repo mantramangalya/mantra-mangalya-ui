@@ -2,14 +2,20 @@
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import PhotoViewer from '@/components/ui/PhotoViewer.astro';
+import ShowMore from '@/components/ui/ShowMore.astro';
 import { getDictionary, type Locale } from '@/i18n';
 import { galleryPhotos } from '@/lib/gallery';
+import { chunk } from '@/lib/pages';
 import { fill } from '@/lib/text';
 import TopicHeader from './TopicHeader.astro';
 
 interface Props {
   locale: Locale;
 }
+
+/** How many are shown first, and added with each press of "More". */
+const VIDEOS = 4;
+const PHOTOS = 6;
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
@@ -47,9 +53,9 @@ const videos = (await getCollection('videos'))
 
   <section id="videos">
     <h2>{t.gallery.videos}</h2>
-    <ul class="videos">
-      {videos.map((video) => (
-        <li>
+    <ul class="videos" id="video-list">
+      {videos.map((video, index) => (
+        <li data-later={Math.floor(index / VIDEOS) || undefined}>
           <a href={video.url} target="_blank" rel="noopener">
             <span class="screen">
               {video.thumbnail && (
@@ -66,24 +72,33 @@ const videos = (await getCollection('videos'))
         </li>
       ))}
     </ul>
+    {videos.length > VIDEOS && <ShowMore list="video-list" label={t.gallery.moreVideos} />}
   </section>
 
   <section id="photos">
     <h2>{t.gallery.photos}</h2>
-    <div class="photos">
-      {photos.map((photo, index) => (
-        <a href={photo.full} data-photo={`mantra-mangalya-wedding-${index + 1}.webp`}>
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            width={380}
-            widths={[240, 380, 760]}
-            sizes="(min-width: 64rem) 23rem, (min-width: 48rem) 30vw, 46vw"
-            quality={70}
-          />
-        </a>
+    <div id="photo-list">
+      {chunk(photos, PHOTOS).map((group, part) => (
+        <div class="photos" data-later={part || undefined}>
+          {group.map((photo, index) => (
+            <a
+              href={photo.full}
+              data-photo={`mantra-mangalya-wedding-${part * PHOTOS + index + 1}.webp`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={380}
+                widths={[240, 380, 760]}
+                sizes="(min-width: 64rem) 23rem, (min-width: 48rem) 30vw, 46vw"
+                quality={70}
+              />
+            </a>
+          ))}
+        </div>
       ))}
     </div>
+    {photos.length > PHOTOS && <ShowMore list="photo-list" label={t.gallery.morePhotos} />}
   </section>
 </div>
 
@@ -165,10 +180,13 @@ const videos = (await getCollection('videos'))
     font-size: 1rem;
   }
 
+  #photo-list {
+    margin-top: 1.25rem;
+  }
+
   .photos {
     columns: 2;
     column-gap: 0.75rem;
-    margin-top: 1.25rem;
   }
 
   .photos a {

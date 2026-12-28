@@ -39,6 +39,7 @@ describe('buildPayload keeps the contract with Apps Script', () => {
   it('query', () => {
     expect(buildPayload(values, 'kn')).toEqual({
       type: 'query',
+      'Query Id': expect.stringMatching(/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/),
       Name: 'Test',
       'Contact Number': '9876543210',
       Email: 'a@b.in',

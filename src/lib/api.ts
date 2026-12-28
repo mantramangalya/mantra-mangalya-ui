@@ -7,11 +7,18 @@ export type FormValues = Record<string, string>;
 export const formKind = (topic: string): FormKind =>
   topic === CALLBACK_TOPIC ? 'callback' : 'query';
 
+/**
+ * Random id in the same form as the ids already in the sheet. The backend copies fields into the
+ * column with the same heading, so this fills "Query Id".
+ */
+export const newId = (): string => crypto.randomUUID();
+
 /** Field names match the Google Sheet columns. Changing them breaks the Apps Script backend. */
 export function buildPayload(values: FormValues, locale: Locale) {
   const get = (key: string) => (values[key] ?? '').trim();
   return {
     type: 'query',
+    'Query Id': newId(),
     Name: get('name'),
     'Contact Number': get('phone'),
     Email: formKind(get('topic')) === 'callback' ? '' : get('email'),

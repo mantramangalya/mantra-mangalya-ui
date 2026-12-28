@@ -160,6 +160,13 @@ textarea {
   white-space: nowrap;
 }
 
+/* Items after the first page of a long list. src/scripts/show-more.ts reveals them. */
+@media (scripting: enabled) {
+  [data-later] {
+    display: none !important;
+  }
+}
+
 /* Printing shows only the page content. */
 @media print {
   body > header,

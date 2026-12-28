@@ -20,7 +20,8 @@
     "download": "Download image",
     "backToTop": "Back to top",
     "readMore": "Read more",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "closeMenu": "Close menu"
   },
   "about": {
     "description": "A complete introduction to Kuvempu's universal wedding tradition",
@@ -73,7 +74,8 @@
         "We will call you on {phone}. If this number is wrong, please send a new request."
       ]
     },
-    "failure": "Sorry, we could not send your request. Please try again later."
+    "failure": "Sorry, we could not send your request. Please try again later.",
+    "hide": "Hide this button"
   },
   "errors": {
     "nameRequired": "Name is required.",
@@ -166,7 +168,9 @@
     "photos": "Photos",
     "videos": "Videos",
     "photoAlt": "Mantra Mangalya wedding photo {n}",
-    "watch": "Watch on {site}"
+    "watch": "Watch on {site}",
+    "morePhotos": "More photos",
+    "moreVideos": "More videos"
   },
   "comments": {
     "title": "Reader comments",
