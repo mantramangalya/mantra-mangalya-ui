@@ -1,0 +1,45 @@
+# Marriage code text (English). The Word file is made from this text on every build.
+# After changing it, the PDF must be made again: see "Marriage code" in docs/CONTENT-GUIDE.md.
+
+title: Marriage Code (Vivaha Samhite)
+background:
+  title: Background
+  paragraphs:
+    - In the first small book 'Mantra Mangalya', Kuvempu had included only the devi stotras that he used to recite daily while meditating in his prayer room. Tejaswi realised that including such mantras could make the wedding feel like a traditional one, and that ordinary people would not understand them, and brought this to Kuvempu's notice. Since the shlokas, added to give the wedding a cultural meaning, carried noble aspirations seeking the welfare of all humankind, Kuvempu asked Tejaswi to render the essence of the shlokas in prose as well.
+    - Together with his friend and Raitha Sangha leader M. D. Nanjundaswamy, Tejaswi wrote a Marriage Code in prose and, with Kuvempu's approval, added it to the Mantra Mangalya book. Since reading out and advising from this new Kannada prose code was easier than reciting Sanskrit shlokas, later Mantra Mangalya weddings began to use the prose Marriage Code widely. This small reform brought about a new change in the Shudra community. Even today, in many places, people with ordinary literacy read the Marriage Code and conduct weddings.
+    - The prose Marriage Code given below has been selected from the small book 'Mantra Mangalya' published by Udayaravi Prakashana.
+addressee:
+  - O groom, Shri ………
+  - O bride, Smt. ………
+intro: On this occasion of your wedding, we have conveyed these few messages of fundamental freedom. Please both listen carefully.
+pledges:
+  - By getting married in this way here today, you are being freed from all your mental and spiritual shackles and bondage, and becoming independent.
+  - You are no longer superior to any caste or community on this earth.
+  - Likewise, you are not inferior to any caste or community either.
+  - Today we have freed you from all the artificial castes of human society.
+  - Today we have freed you from all narrow religions and creeds.
+  - We have freed you from all customs and traditions.
+  - We have freed you from all untruth and superstitions.
+  - A human being's lifetime itself is one auspicious moment. Within it you need not look for other auspicious times, nor Rahukala or Gulikakala. Time is without attributes.
+  - Every moment of a human life, which can never be earned, created or stored, is supremely precious. Those who understand this truth can, through their duty and conduct, turn time into good time or bad time.
+  - You need not live as a servant of any household god or clan deity. The humane values of human society are a person's first and last god.
+  - All human beings are equal. Today you have rejected all religions and all traditions that say man is superior to woman.
+  - Neither wife nor husband is subordinate to the other, nor an obedient follower. The wife is as free and as equal as the husband.
+  - Love alone is the means that makes husband and wife live together. For those who do not love each other, tying the thali is in vain, circling the fire is in vain, and marrying according to any scriptural rites is in vain.
+  - Never lie about God. If your experience tells you there is no God, say there is no God.
+  - If your experience tells you there is a God, say there is a God.
+  - If your experience tells you that you do not know whether there is a God, say that you do not know whether there is a God.
+  - Accepting our experience without lying, and looking at reality fearlessly, is the first step in the search for truth — the first lesson of the yoga of knowledge.
+  - For one who deceives others and deceives himself, there is no liberation from darkness and ignorance.
+  - Reject the heads of monasteries, acharyas and jagadgurus who lie in the name of God.
+  - Reject the pilgrimage centres and temples that make money in the name of God; reject the pilgrim places that rob in the name of God.
+  - Without entering into dowry or bride-price dealings, through your own efforts and without placing any financial burden on your parents, you are getting married.
+closing: O bride and groom, freed from all religions, blind customs and ignorance — carry out the sacred duty of freeing humankind just as you have been freed. From now on you need not join any religion. You need not join any creed. You need not follow any scriptural rite. Let the vows taught above be the guiding light of your life. We request that you too take part in this great struggle that all of us Indians have launched against superstition, ignorance and darkness. From this day, we declare you to be a married couple.
+signatures:
+  groom: "Groom's signature:"
+  bride: "Bride's signature:"
+  witnessTitle: 'Witnesses:'
+  witnesses:
+    - "Groom's parents' signature:"
+    - "Bride's parents' signature:"
+    - 'Signature of relatives, family and friends:'

@@ -1,0 +1,198 @@
+---
+import Field from '@/components/contact/Field.astro';
+import { site } from '@/config/site';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const text = { ...t.comments, errors: t.errors, sending: t.form.sending };
+---
+
+<section
+  id="comments"
+  aria-labelledby="comments-title"
+  data-api={site.apiUrl}
+  data-locale={locale}
+  data-text={JSON.stringify(text)}
+>
+  <div class="wrap">
+    <div>
+      <h2 id="comments-title">{t.comments.title}</h2>
+      <ul data-rows></ul>
+      <p class="state" data-state role="status">
+        {t.comments.loading}
+      </p>
+      <button class="button button-quiet" type="button" data-more hidden>
+        {t.comments.more}
+      </button>
+    </div>
+
+    <form novalidate>
+      <h3>{t.comments.write}</h3>
+      <Field
+        id="comment-name"
+        name="name"
+        rule="commentName"
+        label={t.form.name}
+        autocomplete="name"
+        maxlength={30}
+      />
+      <Field
+        id="comment-text"
+        name="comment"
+        rule="comment"
+        label={t.comments.comment}
+        type="textarea"
+        rows={4}
+        maxlength={500}
+      />
+      <div class="trap" aria-hidden="true">
+        <label>
+          Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <button class="button" type="submit" disabled>
+        {t.comments.submit}
+      </button>
+      <p class="result" data-result role="status" tabindex="-1"></p>
+    </form>
+  </div>
+
+  <template id="comment-template">
+    <li>
+      <p class="who">
+        <strong data-name></strong> <span data-date></span>
+      </p>
+      <p data-comment></p>
+      <div class="reply" data-reply>
+        <p class="who">
+          <strong>{t.comments.admin}</strong> <span data-reply-date></span>
+        </p>
+        <p data-reply-text></p>
+      </div>
+      <button type="button" data-like>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12 19 15 12 20z"></path>
+        </svg>
+        <span class="visually-hidden">{t.comments.like}</span>
+        <span data-count></span>
+      </button>
+    </li>
+  </template>
+</section>
+
+<script>
+  import '@/scripts/comments';
+</script>
+
+<style>
+  section {
+    padding-block: var(--section);
+    background: var(--petal);
+  }
+
+  .wrap {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  }
+
+  li {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid #e8d5ab;
+    overflow-wrap: anywhere;
+  }
+
+  .who span,
+  .state {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .state:empty {
+    display: none;
+  }
+
+  .reply {
+    margin-top: 0.6rem;
+    padding: 0.6rem 1rem;
+    border-left: 4px solid var(--leaf);
+    background: var(--paper);
+  }
+
+  li button {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    border: 0;
+    background: none;
+    color: var(--maroon);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  li button[aria-pressed='true'] path {
+    fill: currentColor;
+  }
+
+  svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  [data-more] {
+    margin-top: 1.25rem;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  form {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  form .button {
+    justify-self: start;
+  }
+
+  .result:empty {
+    display: none;
+  }
+
+  .result {
+    padding: 0.8rem 1rem;
+    border-left: 5px solid var(--leaf);
+    background: #eaf4ec;
+  }
+
+  .result[data-failed] {
+    border-color: var(--error);
+    background: #fdeceb;
+  }
+
+  @media (min-width: 64rem) {
+    .wrap {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+</style>

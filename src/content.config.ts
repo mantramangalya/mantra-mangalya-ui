@@ -66,4 +66,56 @@ const downloads = defineCollection({
   }),
 });
 
-export const collections = { about, quotes, downloads };
+const link = z.object({ to: z.string().startsWith('/'), kn: text, en: text });
+
+const steps = defineCollection({
+  loader: listFile('src/content/guidance/steps.yaml'),
+  schema: z.object({
+    order: z.number(),
+    numbered: z.boolean(),
+    title: bilingual,
+    intro: bilingual,
+    callout: bilingual.optional(),
+    items: z
+      .array(
+        z.object({
+          title: bilingual,
+          text: bilingual,
+          tag: bilingual.optional(),
+          link: link.optional(),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+const marriageCode = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/guidance/marriage-code' }),
+  schema: z.object({
+    title: text,
+    background: z.object({ title: text, paragraphs }),
+    addressee: paragraphs,
+    intro: text,
+    pledges: paragraphs,
+    closing: text,
+    signatures: z.object({ groom: text, bride: text, witnessTitle: text, witnesses: paragraphs }),
+  }),
+});
+
+const faq = defineCollection({
+  loader: listFile('src/content/guidance/faq.yaml'),
+  schema: z.object({
+    order: z.number(),
+    title: bilingual,
+    items: z
+      .array(z.object({ question: bilingual, answer: bilingual, links: z.array(link).default([]) }))
+      .min(1),
+  }),
+});
+
+const videos = defineCollection({
+  loader: listFile('src/content/guidance/videos.yaml'),
+  schema: z.object({ order: z.number(), url: z.url(), title: bilingual }),
+});
+
+export const collections = { about, quotes, downloads, steps, marriageCode, faq, videos };

@@ -1,0 +1,215 @@
+---
+import { districts } from '@/config/districts';
+import { site } from '@/config/site';
+import { getDictionary, localePath, type Locale } from '@/i18n';
+import TopicHeader from './TopicHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+/** English and Kannada names, so a district typed in either language is recognised. */
+const names = districts.map((district) => [district.en, district.kn, district[locale]]);
+---
+
+<div
+  class="wrap"
+  id="venue-lists"
+  data-api={site.apiUrl}
+  data-locale={locale}
+  data-names={JSON.stringify(names)}
+>
+  <TopicHeader topic="venues" locale={locale} />
+
+  <div class="filter">
+    <label for="district">{t.venues.district}</label>
+    <select id="district">
+      <option value="">{t.venues.all}</option>
+    </select>
+  </div>
+
+  <section aria-labelledby="venues-title" data-list="venues">
+    <h2 id="venues-title">{t.venues.venues}</h2>
+    <p class="intro">{t.venues.venueIntro}</p>
+    <ul class="cards" data-rows></ul>
+    <p
+      class="state"
+      data-state
+      role="status"
+      data-empty={t.venues.noVenues}
+      data-error={t.venues.error}
+    >
+      {t.venues.loading}
+    </p>
+  </section>
+
+  <section aria-labelledby="guests-title" data-list="guests">
+    <h2 id="guests-title">{t.venues.guests}</h2>
+    <p class="intro">
+      {t.venues.guestIntro} <a href={localePath('/contact/#query', locale)}>{t.nav.contact}</a>
+    </p>
+    <div class="groups" data-rows></div>
+    <p
+      class="state"
+      data-state
+      role="status"
+      data-empty={t.venues.noGuests}
+      data-error={t.venues.error}
+    >
+      {t.venues.loading}
+    </p>
+  </section>
+
+  <template id="venue-template">
+    <li class="card">
+      <p class="place" data-field="district"></p>
+      <h3 data-field="venue"></h3>
+      <p data-field="address"></p>
+      <p data-field="contact"></p>
+      <div class="links">
+        <a class="call" data-call={t.venues.call} href="#"></a>
+        <a data-map href="#" target="_blank" rel="noopener">
+          {t.venues.map}
+        </a>
+      </div>
+    </li>
+  </template>
+  <template id="group-template">
+    <div class="group" data-other={t.venues.other}>
+      <h3></h3>
+      <ul></ul>
+    </div>
+  </template>
+  <template id="guest-template">
+    <li>
+      <strong></strong>
+      <span></span>
+    </li>
+  </template>
+</div>
+
+<script>
+  import '@/scripts/venues';
+</script>
+
+<style>
+  .filter {
+    display: grid;
+    gap: 0.3rem;
+    max-width: 24rem;
+    margin-top: 1.25rem;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  select {
+    min-height: 3.1rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #8a7b75;
+    border-radius: 4px;
+    background: var(--paper);
+  }
+
+  section {
+    padding-top: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  section:last-of-type {
+    padding-bottom: 2rem;
+  }
+
+  .intro,
+  .state {
+    color: var(--ink-soft);
+  }
+
+  .state:empty {
+    display: none;
+  }
+
+  .state {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f5f1ee;
+  }
+
+  .cards,
+  .groups {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .place {
+    color: var(--maroon);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-weight: 700;
+  }
+
+  .links a {
+    padding-block: 0.3rem;
+  }
+
+  .group h3 {
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--marigold);
+    color: var(--maroon);
+  }
+
+  .group li {
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+  }
+
+  .group strong {
+    display: block;
+  }
+
+  .group span {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .cards,
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .cards,
+    .groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+  }
+</style>

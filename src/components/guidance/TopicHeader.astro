@@ -1,0 +1,80 @@
+---
+/** Heading of a guidance topic, with one-tap links to the other topics. */
+import { guidanceTopics, type GuidanceTopic } from '@/config/guidance';
+import { getDictionary, localePath, type Locale } from '@/i18n';
+
+interface Props {
+  topic: GuidanceTopic;
+  locale: Locale;
+}
+
+const { topic, locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<div class="top">
+  <nav class="no-print" aria-label={t.nav.guidance}>
+    <a class="back" href={localePath('/guidance/', locale)}>
+      {t.nav.guidance}
+    </a>
+    <ul>
+      {guidanceTopics.map(({ id, path }) => (
+        <li>
+          <a href={localePath(path, locale)} aria-current={id === topic ? 'page' : undefined}>
+            {t.guidance.topics[id].title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <h1>{t.guidance.topics[topic].title}</h1>
+</div>
+
+<style>
+  .top {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+
+  .back::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.45em;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: rotate(45deg);
+  }
+
+  .back {
+    display: inline-block;
+    padding: 0.3rem 0.2rem;
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 0.75rem 1.75rem;
+  }
+
+  li a {
+    display: block;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--maroon);
+    border-radius: 4px;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--petal);
+  }
+
+  li a[aria-current] {
+    background: var(--maroon);
+    color: #fff;
+    font-weight: 600;
+  }
+</style>

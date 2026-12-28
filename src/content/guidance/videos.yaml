@@ -1,0 +1,37 @@
+# Videos on the "Photos and videos" page. To add one, copy a block, give it a new id and paste the link.
+
+- id: video-1
+  url: https://www.youtube.com/watch?v=FYyvQfzBTOY
+  title:
+    kn: ಪುಟ್ಟ ಮತ್ತು ದಿವ್ಯ
+    en: Putta and Divya
+- id: video-2
+  url: https://www.youtube.com/watch?v=Nt5TGO7fUzQ
+  title:
+    kn: ಚೇತನ್ ಮತ್ತು ವಿನುತಾ
+    en: Chethan and Vinutha
+- id: video-3
+  url: https://www.youtube.com/watch?v=QjXdD65tUdE
+  title:
+    kn: ಗಿರೀಶ್ ಮತ್ತು ಅನುಷಾ
+    en: Gireesh and Anusha
+- id: video-4
+  url: https://www.youtube.com/watch?v=DZOlRGDYO8w
+  title:
+    kn: ಚಂದ್ರಕಾಂತ್ ಮತ್ತು ವೀಣಾ
+    en: Chandrakant and Veena
+- id: video-5
+  url: https://www.youtube.com/watch?v=mRtY7t4ECIM
+  title:
+    kn: ಕಾವ್ಯ ಮತ್ತು ಮಂಜುನಾಥ್
+    en: Kavya and Manjunath
+- id: video-6
+  url: https://www.instagram.com/reel/Df1ueokzBs-/
+  title:
+    kn: ಹರ್ಷಿತಾ ಮತ್ತು ಪ್ರವೀಣ್
+    en: Harshitha and Praveen
+- id: video-7
+  url: https://www.instagram.com/reel/DVs7-KIEWkQ/
+  title:
+    kn: ಸಂದೀಪ್ ಮತ್ತು ಚಂದನ
+    en: Sandeep and Chandana

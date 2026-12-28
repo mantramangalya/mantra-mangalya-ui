@@ -1,0 +1,21 @@
+---
+import FaqPage from '@/components/guidance/FaqPage.astro';
+import { getDictionary, localeStaticPaths } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const topic = t.guidance.topics['faq'];
+---
+
+<BaseLayout
+  locale={locale}
+  page="guidance"
+  path="/guidance/faq/"
+  title={topic.title}
+  description={`${topic.title}. ${t.guidance.description}`}
+>
+  <FaqPage locale={locale} />
+</BaseLayout>

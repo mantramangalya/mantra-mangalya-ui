@@ -1,0 +1,148 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { guidanceTopics, type GuidanceTopic } from '@/config/guidance';
+import { getDictionary, localePath, type Locale } from '@/i18n';
+import { galleryPhotos } from '@/lib/gallery';
+import { fill } from '@/lib/text';
+import Comments from './Comments.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+
+// Counted from the content, so the summaries are always right.
+const steps = await getCollection('steps');
+const faq = await getCollection('faq');
+const counts = {
+  ...Object.fromEntries(steps.map((part) => [part.id, part.data.items.length])),
+  pledges: (await getEntry('marriageCode', locale))!.data.pledges.length,
+  photos: galleryPhotos.length,
+  videos: (await getCollection('videos')).length,
+  questions: faq.reduce((total, group) => total + group.data.items.length, 0),
+};
+
+const icons: Record<GuidanceTopic, string> = {
+  steps: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',
+  'marriage-code':
+    'M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14',
+  venues:
+    'M12 21c4-5 7-8 7-11.5a7 7 0 0 0-14 0C5 13 8 16 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  gallery: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',
+  faq: 'M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.7M12 17h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+};
+---
+
+<div class="wrap hub">
+  <h1>{t.nav.guidance}</h1>
+  <p class="lead">{t.guidance.description}</p>
+  <ul>
+    {guidanceTopics.map(({ id, path }) => (
+      <li>
+        <a href={localePath(path, locale)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={icons[id]} />
+          </svg>
+          <span>
+            <strong>{t.guidance.topics[id].title}</strong>
+            <span class="summary">{fill(t.guidance.topics[id].summary, counts)}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<Comments locale={locale} />
+
+<script>
+  // Links shared from the earlier website opened tabs on this page, for example /guidance/#code.
+  const moved: Record<string, string> = {
+    guidance: 'steps',
+    code: 'marriage-code',
+    plan: 'venues',
+    venue: 'venues',
+    gallery: 'gallery',
+    samples: 'gallery',
+    faq: 'faq',
+  };
+  const target = moved[location.hash.slice(1)];
+  if (target) location.replace(`${location.pathname}${target}/`);
+</script>
+
+<style>
+  .hub {
+    padding-block: clamp(1rem, 3vw, 2.5rem) var(--section);
+  }
+
+  .lead {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+    font-size: var(--step-1);
+  }
+
+  ul {
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr 0.7rem;
+    gap: 1.1rem;
+    align-items: center;
+    padding: 1.1rem 0.5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a::after {
+    content: '';
+    width: 0.65rem;
+    height: 0.65rem;
+    border: solid var(--maroon);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+  }
+
+  a:hover {
+    background: var(--petal);
+  }
+
+  strong {
+    display: block;
+    color: var(--maroon);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .summary {
+    display: block;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  svg {
+    width: 2.25rem;
+    height: 2.25rem;
+    fill: none;
+    stroke: var(--maroon);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (min-width: 64rem) {
+    ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+  }
+</style>

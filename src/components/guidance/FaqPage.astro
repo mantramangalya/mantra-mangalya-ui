@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/i18n';
+import { pageHref } from '@/lib/links';
+import TopicHeader from './TopicHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const groups = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="wrap">
+  <TopicHeader topic="faq" locale={locale} />
+  {groups.map(({ id, data }) => (
+    <section id={id}>
+      <h2>{data.title[locale]}</h2>
+      <div>
+        {data.items.map((item) => (
+          <details>
+            <summary>{item.question[locale]}</summary>
+            <p>{item.answer[locale]}</p>
+            {item.links.length > 0 && (
+              <ul>
+                {item.links.map((link) => (
+                  <li>
+                    <a href={pageHref(link.to, locale)}>{link[locale]}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  section {
+    display: grid;
+    gap: 1rem clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+  }
+
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.95rem;
+    font-weight: 600;
+    line-height: 1.55;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.3rem;
+    border: solid var(--maroon);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-0.15rem) rotate(45deg);
+  }
+
+  [open] summary {
+    color: var(--maroon);
+  }
+
+  [open] summary::after {
+    transform: translateY(0.15rem) rotate(225deg);
+  }
+
+  details p {
+    padding-bottom: 0.75rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    padding-bottom: 1rem;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      grid-template-columns: 20rem minmax(0, 42rem);
+    }
+  }
+</style>

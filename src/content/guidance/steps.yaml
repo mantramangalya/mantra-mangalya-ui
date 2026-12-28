@@ -1,0 +1,181 @@
+# Wedding steps, in three parts. Each step has a title and text in Kannada (kn) and English (en).
+# "tag" and "link" are optional.
+
+- id: before
+  numbered: false
+  title:
+    kn: ಮದುವೆಗೆ ಮೊದಲು
+    en: Before the Marriage
+  intro:
+    kn: ಸರಳ ಮದುವೆಗೆ ಸಿದ್ಧತೆ — ಈ ಹಂತಗಳನ್ನು ಗಮನಿಸಿ
+    en: Getting ready for a simple wedding — things to consider
+  items:
+    - title:
+        kn: ಕುಟುಂಬದೊಂದಿಗೆ ಚರ್ಚೆ
+        en: Talk with your families
+      text:
+        kn: ಎರಡೂ ಕುಟುಂಬಗಳ ಹಿರಿಯರೊಂದಿಗೆ ಮಂತ್ರ ಮಾಂಗಲ್ಯದ ಆಶಯಗಳನ್ನು ಹಂಚಿಕೊಂಡು, ಎಲ್ಲರ ಒಪ್ಪಿಗೆ ಮತ್ತು ಸಹಕಾರ ಪಡೆಯಿರಿ.
+        en: Share the ideals of Mantra Mangalya with the elders of both families and take everyone along with their consent and support.
+    - title:
+        kn: ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ನಿರ್ಧಾರ
+        en: Decide the date and time
+      text:
+        kn: ಜ್ಯೋತಿಷ್ಯ ನೋಡುವ ಅಗತ್ಯವಿಲ್ಲ. ಕುವೆಂಪು ಹೇಳಿದಂತೆ ಎಲ್ಲಾ ಕಾಲವೂ ಒಳ್ಳೆಯ ಕಾಲ. ನಿಮಗೆ ಮತ್ತು ಅತಿಥಿಗಳಿಗೆ ಅನುಕೂಲವಾದ ದಿನ ಹಾಗೂ ಸಮಯವನ್ನು ನಿರ್ಧರಿಸಿ.
+        en: No need to consult astrology. As Kuvempu said, all time is good time. Choose a day and time that suits you and your guests.
+      tag:
+        kn: ಜ್ಯೋತಿಷ್ಯ ಬೇಡ
+        en: No astrology
+    - title:
+        kn: ಸರಳ ಸ್ಥಳದ ಆಯ್ಕೆ
+        en: Pick a simple venue
+      text:
+        kn: ಕನಿಷ್ಠ ಬಾಡಿಗೆಯ ಯಾವುದೇ ಸ್ಥಳ ಸಾಕು — ಮರದ ಕೆಳಗೆ, ಕುಪ್ಪಳ್ಳಿ ಕವಿಮನೆ, ಸಣ್ಣ ಸಭಾಭವನ, ಮನೆ ಇತ್ಯಾದಿ. ನಿಮ್ಮ ಮನೆಗೆ ಹತ್ತಿರದ ಸ್ಥಳವನ್ನು ಆರಿಸಿದರೆ ಉತ್ತಮ.
+        en: Any venue with minimal rent will do — under a tree, Kuppali Kavimane, a small convention hall, your home and so on. It is best to keep the venue near your home.
+      tag:
+        kn: ಕಡಿಮೆ ಬಾಡಿಗೆ
+        en: Minimal rent
+      link:
+        to: /guidance/venues/
+        kn: ಮದುವೆ ಸ್ಥಳಗಳನ್ನು ನೋಡಿ
+        en: Browse marriage venues
+    - title:
+        kn: ವಿವಾಹ ಸಂಹಿತೆ ಓದುವವರನ್ನು ಗುರುತಿಸಿ
+        en: Find someone to read the Marriage Code
+      text:
+        kn: ವಿವಾಹ ಸಂಹಿತೆಯನ್ನು ಓದಿ ವಿವರಿಸಬಲ್ಲ ಅತಿಥಿಯನ್ನು ಗುರುತಿಸಿ. ಅಂತಹವರು ಲಭ್ಯರಿಲ್ಲದಿದ್ದರೆ ಮನೆಯ ಹಿರಿಯರು — ಅಜ್ಜ, ಅಜ್ಜಿ, ತಂದೆ, ತಾಯಿ ಅಥವಾ ಯಾವುದೇ ಹಿರಿಯರು — ಮದುವೆ ನಡೆಸಬಹುದು.
+        en: Identify a guest who can read and explain the Marriage Code. If no such guest is available, elders at home — grandfather, grandmother, father, mother or any elderly person — can conduct the wedding.
+      tag:
+        kn: ಪುರೋಹಿತರು ಬೇಡ
+        en: No priests
+      link:
+        to: /guidance/marriage-code/
+        kn: ವಿವಾಹ ಸಂಹಿತೆ ಓದಿ
+        en: Read the Marriage Code
+    - title:
+        kn: ಅತಿಥಿಗಳ ಪಟ್ಟಿ
+        en: Plan your guest list
+      text:
+        kn: ಆಹ್ವಾನಿಸಬೇಕಾದ ಅತಿಥಿಗಳ ಸಂಖ್ಯೆಯನ್ನು ಪಟ್ಟಿಮಾಡಿ ಮತ್ತು ಹೆಚ್ಚಿನ ಅತಿಥಿಗಳನ್ನು ಕರೆಯಬೇಕೇ ಎಂಬುದನ್ನು ಪರಿಶೀಲಿಸಿ. ಆದರ್ಶವಾಗಿ ಆಹ್ವಾನಿತರು 200 ಜನರ ಮಿತಿಯೊಳಗಿರಲಿ. ಹೆಚ್ಚು ಜನ ಬಂದರೂ ತೊಂದರೆಯಿಲ್ಲ, ಆದರೆ ಅಲಂಕಾರ ಮತ್ತು ಇತರ ಖರ್ಚುಗಳನ್ನು ಕನಿಷ್ಠವಾಗಿಡಿ.
+        en: List down the number of guests to invite and check whether you need to invite more. Ideally keep invitees within 200 people. It is fine if there are more, as long as decoration and other expenses are kept minimal.
+      tag:
+        kn: ಸುಮಾರು 200
+        en: About 200
+    - title:
+        kn: ವರದಕ್ಷಿಣೆ ಇಲ್ಲ, ಪುರೋಹಿತರಿಲ್ಲ
+        en: No dowry, no priests
+      text:
+        kn: ವರದಕ್ಷಿಣೆ ಅಥವಾ ವಧುದಕ್ಷಿಣೆಯ ಮಾತೇ ಬೇಡ. ಮದುವೆಗೆ ಪುರೋಹಿತರ ಅಗತ್ಯವಿಲ್ಲ.
+        en: No dowry or bride-price talk at all. A priest is not needed for the wedding.
+      tag:
+        kn: ಸ್ಪಷ್ಟ ನಿಯಮ
+        en: Firm rule
+- id: during
+  numbered: true
+  title:
+    kn: ಮದುವೆಯ ದಿನ
+    en: On the Marriage Day
+  intro:
+    kn: ಅಂದಿನ ಕಾರ್ಯಕ್ರಮದ ಸರಳ ಹರಿವು
+    en: A simple flow for the day
+  callout:
+    kn: ವೇದಿಕೆಯಲ್ಲಿ ಉಡುಗೊರೆ ಕೊಡುವುದಿಲ್ಲ. ಪುರೋಹಿತರ ಪಾತ್ರವಿಲ್ಲ.
+    en: No gift giving on the stage. No priest is involved.
+  items:
+    - title:
+        kn: ವೇದಿಕೆ ವ್ಯವಸ್ಥೆ
+        en: Stage arrangement
+      text:
+        kn: ಸರಳ ವೇದಿಕೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಿ.
+        en: Set up a simple stage.
+    - title:
+        kn: ಸರಳ ಅಲಂಕಾರ
+        en: Simple decoration
+      text:
+        kn: ಮಾವಿನ ತೋರಣ, ಹೂವುಗಳಂತಹ ಸರಳ ಅಲಂಕಾರ ಸಾಕು.
+        en: Simple decoration such as mango-leaf toranas and flowers is enough.
+    - title:
+        kn: ಮಹನೀಯರ ಭಾವಚಿತ್ರಗಳು
+        en: Portraits of great personalities
+      text:
+        kn: ಕುವೆಂಪು, ಬಸವಣ್ಣ, ಕೆ.ಪಿ.ಪೂರ್ಣಚಂದ್ರ ತೇಜಸ್ವಿ, ಅಂಬೇಡ್ಕರ್, ಬುದ್ಧ ಮೊದಲಾದ ಮಹನೀಯರ ಭಾವಚಿತ್ರಗಳನ್ನು ವೇದಿಕೆಯಲ್ಲಿ ಇಡಿ.
+        en: Keep photos of great personalities — Kuvempu, Basavanna, K.P.Poornachandra Tejaswi, Ambedkar, Buddha and others — on the stage.
+    - title:
+        kn: ವಿವಾಹ ಸಂಹಿತೆ ವಾಚನ
+        en: Reading the Marriage Code
+      text:
+        kn: ಆಹ್ವಾನಿತ ಅತಿಥಿ (ಅಥವಾ ಮನೆಯ ಹಿರಿಯರು) ವಿವಾಹ ಸಂಹಿತೆಯನ್ನು ಓದಿ ಅದರ ಅರ್ಥವನ್ನು ವಿವರಿಸುತ್ತಾರೆ.
+        en: The invited guest (or an elder of the family) reads the Marriage Code and explains its meaning.
+      link:
+        to: /guidance/marriage-code/
+        kn: ವಿವಾಹ ಸಂಹಿತೆ ಓದಿ
+        en: Read the Marriage Code
+    - title:
+        kn: ಪ್ರತಿಜ್ಞೆ ಸ್ವೀಕಾರ
+        en: Taking the oath
+      text:
+        kn: ವಧು-ವರರು ಪ್ರತಿಜ್ಞೆ ಸ್ವೀಕರಿಸುತ್ತಾರೆ.
+        en: The bride and groom take the oath.
+    - title:
+        kn: ಹಾರ ಬದಲಾವಣೆ
+        en: Exchange of garlands
+      text:
+        kn: ವಧು-ವರರು ಪರಸ್ಪರ ಹಾರ ಬದಲಾಯಿಸಿಕೊಳ್ಳುತ್ತಾರೆ.
+        en: The couple exchange garlands.
+    - title:
+        kn: ಮಾಂಗಲ್ಯ ಧಾರಣೆ
+        en: Tying the mangalya
+      text:
+        kn: ವರನು ವಧುವಿಗೆ ಮಾಂಗಲ್ಯ ಕಟ್ಟುತ್ತಾನೆ.
+        en: The groom ties the mangalya.
+    - title:
+        kn: ರುಚಿಯಾದ ಊಟ
+        en: Good food
+      text:
+        kn: ಬಂದ ಎಲ್ಲರಿಗೂ ರುಚಿಯಾದ, ಸರಳ ಭೋಜನ.
+        en: Serve nice, simple food for everyone who came.
+    - title:
+        kn: ಫೋಟೋ ಸೆಷನ್
+        en: Photo session
+      text:
+        kn: ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರೊಂದಿಗೆ ನೆನಪಿನ ಚಿತ್ರಗಳು.
+        en: Take memorable pictures with family and friends.
+    - title:
+        kn: ಸಮಾರೋಪ
+        en: Wrap up
+      text:
+        kn: ಅತಿಥಿಗಳಿಗೆ ಧನ್ಯವಾದ ಹೇಳಿ ಕಾರ್ಯಕ್ರಮ ಮುಗಿಸಿ.
+        en: Thank the guests and close the programme.
+- id: after
+  numbered: false
+  title:
+    kn: ಮದುವೆಯ ನಂತರ
+    en: After the Marriage
+  intro:
+    kn: ನಿಮ್ಮ ಸರಳ ಮದುವೆ ಇತರರಿಗೆ ದಾರಿದೀಪವಾಗಲಿ
+    en: Let your simple wedding inspire others
+  items:
+    - title:
+        kn: ಸಾಮಾಜಿಕ ಜಾಲತಾಣದಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ
+        en: Share on social media
+      text:
+        kn: ಸರಳ ಮದುವೆಯ ಬಗ್ಗೆ ಅರಿವು ಮೂಡಿಸಲು ನಿಮ್ಮ ಮದುವೆಯ ವಿವರಗಳನ್ನು ಸಾಮಾಜಿಕ ಜಾಲತಾಣಗಳಲ್ಲಿ ಪ್ರಕಟಿಸಿ.
+        en: Publish your marriage details on social media to create awareness about simple weddings.
+    - title:
+        kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಬಳಗ ಸೇರಿ
+        en: Join the Mantra Mangalya family
+      text:
+        kn: mantramangalya.in ನಲ್ಲಿರುವ ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಸಮುದಾಯ ಬಳಗಕ್ಕೆ ಸೇರಿಕೊಳ್ಳಿ.
+        en: Join the Mantra Mangalya family community at mantramangalya.in.
+      link:
+        to: /community/
+        kn: ಸಮುದಾಯ ಪುಟಕ್ಕೆ ಹೋಗಿ
+        en: Go to the Community page
+    - title:
+        kn: ವಿವಾಹ ನೋಂದಣಿ
+        en: Register your marriage
+      text:
+        kn: ಹತ್ತಿರದ ಉಪನೋಂದಣಾಧಿಕಾರಿ ಕಚೇರಿಯಲ್ಲಿ ನಿಮ್ಮ ಮದುವೆಯನ್ನು ಅಧಿಕೃತವಾಗಿ ನೋಂದಾಯಿಸಿ.
+        en: Get the marriage officially registered at the nearest sub-registrar office.
+      tag:
+        kn: ಕಾನೂನು
+        en: Legal

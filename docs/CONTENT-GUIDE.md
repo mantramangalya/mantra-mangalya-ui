@@ -38,6 +38,24 @@ In `src/content/quotes/quotes.yaml`, copy a whole block and give it a new `id`:
 
 Upload the new photo to `src/assets/images/about/` with the **same file name** as the old one. Sizes for phones and computers are made during the build, and location data is left out of the published copies. The original stays in the repository, so remove location data first if the repository is public.
 
+## Change the Guidance pages
+
+| What                     | Where                                                   |
+| ------------------------ | ------------------------------------------------------- |
+| Wedding steps            | `src/content/guidance/steps.yaml`                       |
+| Questions and answers    | `src/content/guidance/faq.yaml`                         |
+| Marriage code            | `src/content/guidance/marriage-code/kn.yaml`, `en.yaml` |
+| Videos                   | `src/content/guidance/videos.yaml`                      |
+| Wedding photos           | add or delete files in `src/assets/images/gallery/`     |
+| Venues, guests, comments | the Google Sheet; the website shows changes by itself   |
+
+The numbers on the Guidance page ("19 photos", "22 questions") are counted automatically.
+
+Remove the location from phone photos before adding them, because it can show where a family lives.
+
+After changing the marriage code, the Word file updates by itself. The PDF needs one more step on a
+computer with Chrome: `npm run build && npm run pdf`. The tests fail if this is forgotten.
+
 ## Add a file to Downloads
 
 1. Upload it to a folder inside `src/assets/downloads/`.

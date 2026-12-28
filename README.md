@@ -2,7 +2,7 @@
 
 Website of Kuvempu Mantra Mangalya, in Kannada and English. Built with [Astro](https://astro.build) and hosted on Cloudflare Workers. Forms are saved to the existing Google Sheet through the existing Google Apps Script.
 
-**Rebuilt so far:** About and Contact. Other menu items open the current website.
+**Rebuilt so far:** About, Guidance, Downloads and Contact. Other menu items open the current website.
 
 ## What to edit
 

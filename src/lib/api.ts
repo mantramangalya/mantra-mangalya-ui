@@ -25,10 +25,15 @@ export function buildPayload(values: FormValues, locale: Locale) {
 
 export type SendResult = 'ok' | 'rejected' | 'offline' | 'unavailable';
 
-export async function sendForm(
-  url: string,
-  payload: ReturnType<typeof buildPayload>,
-): Promise<SendResult> {
+/** Sends a new comment. It appears on the site after approval in the Google Sheet. */
+export const buildComment = (name: string, comment: string, locale: Locale) => ({
+  type: 'comment',
+  Name: name.trim(),
+  'User Comment': comment.trim(),
+  lang: locale,
+});
+
+export async function sendForm(url: string, payload: { type: string }): Promise<SendResult> {
   try {
     const response = await fetch(url, {
       method: 'POST',

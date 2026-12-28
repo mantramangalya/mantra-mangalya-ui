@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import type { Locale } from '@/i18n';
+import { pageHref } from '@/lib/links';
+import TopicHeader from './TopicHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const parts = (await getCollection('steps')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="wrap">
+  <TopicHeader topic="steps" locale={locale} />
+  {parts.map(({ id, data }) => (
+    <section id={id} class:list={{ numbered: data.numbered }}>
+      <div class="side">
+        <h2>{data.title[locale]}</h2>
+        <p>{data.intro[locale]}</p>
+        {data.callout && <p class="callout">{data.callout[locale]}</p>}
+      </div>
+      <ol>
+        {data.items.map((item) => (
+          <li>
+            <h3>
+              {item.title[locale]}
+              {item.tag && <span class="tag">{item.tag[locale]}</span>}
+            </h3>
+            <p>{item.text[locale]}</p>
+            {item.link && <a href={pageHref(item.link.to, locale)}>{item.link[locale]}</a>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<style>
+  section {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  section + section {
+    border-top: 1px solid var(--line);
+  }
+
+  .side p {
+    color: var(--ink-soft);
+  }
+
+  .side .callout {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--petal);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  li {
+    position: relative;
+    padding: 0 0 1.75rem 2.75rem;
+  }
+
+  /* The string of the torana, with a flower at each step. */
+  li::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 0.45rem;
+    left: 0.35rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 5px solid var(--marigold);
+    border-radius: 50%;
+    background: var(--maroon);
+  }
+
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 0.9rem;
+    bottom: -0.9rem;
+    left: calc(0.9rem - 1px);
+    width: 2px;
+    background: var(--maroon);
+  }
+
+  .numbered li::before {
+    counter-increment: step;
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    top: 0.05rem;
+    left: 0;
+    width: 1.85rem;
+    height: 1.85rem;
+    border: 0;
+    background: var(--maroon);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .tag {
+    padding: 0.05rem 0.6rem;
+    border-radius: 4px;
+    background: var(--petal);
+    color: var(--maroon-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      grid-template-columns: 20rem minmax(0, 42rem);
+    }
+
+    .side {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+</style>

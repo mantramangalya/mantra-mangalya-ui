@@ -16,6 +16,15 @@ export const validators = {
   topic: (v) => (v ? null : 'topicRequired'),
   message: (v) => (v ? null : 'messageRequired'),
   help: (v) => (!v ? 'helpRequired' : lengthBetween(v, 3, 200) ? null : 'helpLength'),
+  commentName: (v) =>
+    !v
+      ? 'nameRequired'
+      : !lengthBetween(v, 3, 30)
+        ? 'nameLength'
+        : /^[\p{L}\p{M} ]+$/u.test(v)
+          ? null
+          : 'nameLetters',
+  comment: (v) => (!v ? 'commentRequired' : lengthBetween(v, 3, 500) ? null : 'commentLength'),
 } satisfies Record<string, Validator>;
 
 export type ValidatorName = keyof typeof validators;

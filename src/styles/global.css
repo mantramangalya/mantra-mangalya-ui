@@ -160,6 +160,22 @@ textarea {
   white-space: nowrap;
 }
 
+/* Printing shows only the page content. */
+@media print {
+  body > header,
+  body > footer,
+  body > aside,
+  body > .torana,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.6;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

@@ -1,0 +1,227 @@
+---
+import { getEntry } from 'astro:content';
+import pdfEn from '@/assets/marriage-code/en.pdf?url';
+import pdfKn from '@/assets/marriage-code/kn.pdf?url';
+import { getDictionary, type Locale } from '@/i18n';
+import { marriageCodeFile } from '@/lib/marriage-code';
+import TopicHeader from './TopicHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const code = (await getEntry('marriageCode', locale))!.data;
+const name = marriageCodeFile(locale);
+---
+
+<div class="wrap">
+  <TopicHeader topic="marriage-code" locale={locale} />
+
+  <div class="tools no-print">
+    <a class="button" href={locale === 'kn' ? pdfKn : pdfEn} download={`${name}.pdf`}>
+      {t.code.pdf}
+    </a>
+    <a
+      class="button button-quiet"
+      href={`/guidance/marriage-code/${name}.docx`}
+      download={`${name}.docx`}
+    >
+      {t.code.word}
+    </a>
+    <button class="button button-quiet" type="button" data-large aria-pressed="false" hidden>
+      {t.code.largeText}
+    </button>
+    <p>{t.code.largeTextHint}</p>
+  </div>
+
+  <details class="background">
+    <summary>{code.background.title}</summary>
+    <div class="prose">
+      {code.background.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+  </details>
+
+  <article id="code-text">
+    <h2>{code.title}</h2>
+    <div class="to">
+      {code.addressee.map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+    <p>{code.intro}</p>
+    <ol>
+      {code.pledges.map((pledge) => (
+        <li>{pledge}</li>
+      ))}
+    </ol>
+    <p>{code.closing}</p>
+    <div class="signatures">
+      <p>{code.signatures.groom}</p>
+      <p>{code.signatures.bride}</p>
+      <p class="witness">{code.signatures.witnessTitle}</p>
+      {code.signatures.witnesses.map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+  </article>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('button[data-large]');
+  const article = document.querySelector('#code-text');
+  if (button && article) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const large = article.classList.toggle('large');
+      button.setAttribute('aria-pressed', String(large));
+      if (large) article.scrollIntoView({ block: 'start' });
+    });
+  }
+</script>
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .tools p {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .button[hidden] {
+    display: none;
+  }
+
+  .button[aria-pressed='true'] {
+    background: var(--marigold);
+    color: var(--maroon-dark);
+  }
+
+  .background {
+    margin-block: 1.5rem;
+    border-block: 1px solid var(--line);
+  }
+
+  summary {
+    padding-block: 0.9rem;
+    color: var(--maroon);
+    font-size: var(--step-1);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .background .prose {
+    padding-bottom: 1.5rem;
+  }
+
+  article {
+    max-width: 48rem;
+    margin-block: 2.5rem var(--section);
+  }
+
+  article.large {
+    max-width: 62rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+    line-height: 1.7;
+  }
+
+  .to {
+    margin-block: 1.25rem 1rem;
+    font-weight: 700;
+  }
+
+  ol {
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pledge;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.6em 1fr;
+    padding-block: 0.85em;
+    border-top: 1px solid var(--line);
+    counter-increment: pledge;
+  }
+
+  li::before {
+    content: counter(pledge);
+    color: var(--maroon);
+    font-weight: 700;
+  }
+
+  .signatures {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .signatures p {
+    display: flex;
+    gap: 0.75rem;
+    align-items: end;
+  }
+
+  .signatures p:not(.witness)::after {
+    content: '';
+    flex: 1;
+    min-width: 5rem;
+    border-bottom: 1px solid var(--ink-soft);
+  }
+
+  .witness {
+    font-weight: 700;
+  }
+
+  @media print {
+    .background:not([open]) {
+      display: none;
+    }
+
+    summary {
+      list-style: none;
+    }
+
+    .background {
+      margin: 0 0 1.5rem;
+      border: 0;
+    }
+
+    .background .prose {
+      max-width: none;
+    }
+
+    article {
+      max-width: none;
+      margin: 0;
+    }
+
+    article h2 {
+      text-align: center;
+    }
+
+    :global(.top) h1 {
+      display: none;
+    }
+
+    li {
+      padding-block: 0.4em;
+      border: 0;
+      break-inside: avoid;
+    }
+
+    .signatures {
+      break-inside: avoid;
+    }
+  }
+</style>
