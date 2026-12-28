@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CALLBACK_TOPIC } from '../src/config/topics';
 import { buildPayload, sendForm } from '../src/lib/api';
 import { normalisePhone, validate } from '../src/lib/validation';
 
@@ -11,8 +12,8 @@ describe('validate', () => {
     ['phone', '9876543210', null],
     ['email', 'a@b', 'emailFormat'],
     ['email', 'a@b.in', null],
-    ['place', ' ', 'placeRequired'],
-    ['placeOptional', '', null],
+    ['place', '', 'placeRequired'],
+    ['place', 'Mysuru', null],
     ['help', 'ok', 'helpLength'],
     ['help', 'x'.repeat(201), 'helpLength'],
   ] as const)('%s "%s" gives %s', (rule, value, expected) => {
@@ -36,7 +37,7 @@ describe('buildPayload keeps the contract with Apps Script', () => {
   };
 
   it('query', () => {
-    expect(buildPayload('query', values, 'kn')).toEqual({
+    expect(buildPayload(values, 'kn')).toEqual({
       type: 'query',
       Name: 'Test',
       'Contact Number': '9876543210',
@@ -50,16 +51,17 @@ describe('buildPayload keeps the contract with Apps Script', () => {
   });
 
   it('call back', () => {
-    const payload = buildPayload('callback', values, 'en');
+    const payload = buildPayload({ ...values, topic: CALLBACK_TOPIC }, 'en');
     expect(payload.Topic).toBe('Call back request');
     expect(payload.Email).toBe('');
+    expect(payload.Place).toBe('Mysuru');
     expect(payload.Language).toBe('English');
   });
 });
 
 describe('sendForm', () => {
   afterEach(() => vi.unstubAllGlobals());
-  const payload = buildPayload('query', {}, 'kn');
+  const payload = buildPayload({}, 'kn');
 
   it.each([
     [{ ok: true }, 'ok'],

@@ -1,5 +1,8 @@
+/** Choosing this topic switches the contact form to the shorter call back version. */
+export const CALLBACK_TOPIC = 'Call back request';
+
 /**
- * Topics in the "Send your query" form.
+ * Topics in the contact form. The first one is selected by default.
  * `value` is what is saved in the Google Sheet, so keep it in English and unchanged.
  */
 export const topics = [
@@ -13,7 +16,5 @@ export const topics = [
     en: 'Marriage registration / Legal',
   },
   { value: 'Others', kn: 'ಇತರೆ', en: 'Others' },
+  { value: CALLBACK_TOPIC, kn: 'ಕರೆ ಮಾಡಲು ಕೋರಿ', en: 'Call back request' },
 ] as const;
-
-/** Topic saved for call back requests. */
-export const CALLBACK_TOPIC = 'Call back request';

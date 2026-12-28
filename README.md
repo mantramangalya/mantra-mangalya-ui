@@ -11,6 +11,7 @@ Website of Kuvempu Mantra Mangalya, in Kannada and English. Built with [Astro](h
 | Email, social links, backend URL, switches | `src/config/site.ts`                      |
 | Menu items                                 | `src/config/navigation.ts`                |
 | Topics in the query form                   | `src/config/topics.ts`                    |
+| Districts in the contact form              | `src/config/districts.ts`                 |
 | About page text                            | `src/content/about/kn.yaml` and `en.yaml` |
 | Quotes                                     | `src/content/quotes/quotes.yaml`          |
 | Labels, buttons and form messages          | `src/i18n/kn.json` and `en.json`          |

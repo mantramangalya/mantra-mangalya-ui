@@ -45,4 +45,5 @@ Edit `src/i18n/kn.json` and `src/i18n/en.json`. Both files need the same entries
 ## Change an email address, link or form topic
 
 - Links and email: `src/config/site.ts`
+- Districts: `src/config/districts.ts`. `en` is what the Google Sheet stores in the Place column.
 - Form topics: `src/config/topics.ts`. Change only the `kn` and `en` labels; `value` is what the Google Sheet stores.

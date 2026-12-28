@@ -38,7 +38,7 @@ const links = navigation.map((item) => ({
         ))}
       </ul>
     </nav>
-    <a class="language" href={localePath(path, other)} hreflang={other} lang={other}>
+    <a class="language" data-language href={localePath(path, other)} hreflang={other} lang={other}>
       {other === 'kn' ? 'ಕನ್ನಡ' : 'English'}
     </a>
     <button class="menu-button" type="button" popovertarget="site-menu">

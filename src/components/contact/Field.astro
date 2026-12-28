@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import type { FormKind } from '@/lib/api';
 import type { ValidatorName } from '@/lib/validation';
 
 interface Props {
@@ -13,7 +14,8 @@ interface Props {
   autocomplete?: HTMLAttributes<'input'>['autocomplete'];
   maxlength?: number;
   rows?: number;
-  required?: boolean;
+  /** Shows the field only in this version of the form. */
+  only?: FormKind;
 }
 
 const {
@@ -27,22 +29,24 @@ const {
   autocomplete,
   maxlength,
   rows,
-  required = true,
+  only,
 } = Astro.props;
 
 const shared = {
   id,
   name,
-  required,
+  required: true,
   'data-rule': rule,
   'aria-describedby': hint ? `${id}-hint ${id}-error` : `${id}-error`,
 };
 ---
 
-<div class="field">
+<div class="field" data-only={only}>
   <label for={id}>
-    {label}
-    {required && <span aria-hidden="true"> *</span>}
+    <span data-label>{label}</span>
+    <span class="star" aria-hidden="true">
+      *
+    </span>
   </label>
   {hint && (
     <p class="hint" id={`${id}-hint`}>
@@ -68,7 +72,8 @@ const shared = {
     font-weight: 600;
   }
 
-  label span {
+  .star {
+    margin-left: 0.2em;
     color: var(--error);
   }
 

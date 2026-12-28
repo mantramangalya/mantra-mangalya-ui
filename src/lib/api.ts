@@ -4,17 +4,19 @@ import type { Locale } from '../i18n';
 export type FormKind = 'query' | 'callback';
 export type FormValues = Record<string, string>;
 
+export const formKind = (topic: string): FormKind =>
+  topic === CALLBACK_TOPIC ? 'callback' : 'query';
+
 /** Field names match the Google Sheet columns. Changing them breaks the Apps Script backend. */
-export function buildPayload(kind: FormKind, values: FormValues, locale: Locale) {
+export function buildPayload(values: FormValues, locale: Locale) {
   const get = (key: string) => (values[key] ?? '').trim();
-  const isCallback = kind === 'callback';
   return {
     type: 'query',
     Name: get('name'),
     'Contact Number': get('phone'),
-    Email: isCallback ? '' : get('email'),
+    Email: formKind(get('topic')) === 'callback' ? '' : get('email'),
     Place: get('place'),
-    Topic: isCallback ? CALLBACK_TOPIC : get('topic'),
+    Topic: get('topic'),
     Message: get('message'),
     Language: locale === 'kn' ? 'Kannada' : 'English',
     lang: locale,

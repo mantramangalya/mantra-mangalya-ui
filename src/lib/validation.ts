@@ -12,8 +12,7 @@ export const validators = {
   phone: (v) => (!v ? 'phoneRequired' : /^[6-9]\d{9}$/.test(v) ? null : 'phoneFormat'),
   email: (v) =>
     !v ? 'emailRequired' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : 'emailFormat',
-  place: (v) => (!v ? 'placeRequired' : v.length > 200 ? 'placeLength' : null),
-  placeOptional: (v) => (v.length > 200 ? 'placeLength' : null),
+  place: (v) => (v ? null : 'placeRequired'),
   topic: (v) => (v ? null : 'topicRequired'),
   message: (v) => (v ? null : 'messageRequired'),
   help: (v) => (!v ? 'helpRequired' : lengthBetween(v, 3, 200) ? null : 'helpLength'),

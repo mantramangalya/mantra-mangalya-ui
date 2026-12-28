@@ -97,6 +97,13 @@ const t = getDictionary(locale);
     overflow-wrap: anywhere;
   }
 
+  /* Leaves room for the floating buttons at the end of the page. */
+  @media (max-width: 63.99rem) {
+    footer {
+      padding-bottom: 6.5rem;
+    }
+  }
+
   .small {
     font-size: 0.95rem;
   }

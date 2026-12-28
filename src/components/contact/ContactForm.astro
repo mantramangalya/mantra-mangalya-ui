@@ -1,54 +1,163 @@
 ---
-/** Shared form shell: privacy note, spam trap, button and result message. Fields go in the slot. */
+/**
+ * One form with two versions: a full query, and a shorter call back request.
+ * The chosen topic decides the version. Links can open one directly with #query or #callback.
+ */
+import { districts, outsideKarnataka } from '@/config/districts';
 import { site } from '@/config/site';
+import { topics } from '@/config/topics';
 import { getDictionary, type Locale } from '@/i18n';
-import type { FormKind } from '@/lib/api';
+import Field from './Field.astro';
 
 interface Props {
-  kind: FormKind;
   locale: Locale;
 }
 
-const { kind, locale } = Astro.props;
+const { locale } = Astro.props;
 const t = getDictionary(locale);
-const messages = {
-  ...t.errors,
-  success: t[kind].success,
-  failure: t[kind].failure,
+
+const topicOptions = topics.map((topic) => ({ value: topic.value, label: topic[locale] }));
+const districtOptions = [
+  { value: '', label: t.form.placeHint },
+  ...districts
+    .map((district) => ({ value: district.en, label: district[locale] }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale)),
+  { value: outsideKarnataka.en, label: outsideKarnataka[locale] },
+];
+
+/** Text the browser script needs. Its shape is the FormText type in src/scripts/contact-form.ts. */
+const text = {
+  errors: t.errors,
   sending: t.form.sending,
+  query: { ...t.query, messageLabel: t.form.message },
+  callback: { ...t.callback, messageLabel: t.callback.help },
 };
 ---
 
-<form
-  action={site.apiUrl}
-  method="post"
-  novalidate
-  data-kind={kind}
-  data-locale={locale}
-  data-messages={JSON.stringify(messages)}
->
-  <p class="note">{t.form.required}</p>
-  <slot />
-  <div class="trap" aria-hidden="true">
-    <label>
-      Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
-    </label>
-  </div>
-  <p class="note">{t.form.consent}</p>
-  <button class="button" type="submit" disabled>
-    {t[kind].submit}
-  </button>
-  <p class="status" data-status role="status" tabindex="-1"></p>
-  <noscript>
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-  </noscript>
-</form>
+<section aria-labelledby="form-title">
+  <nav class="switch" aria-label={t.contact.choose}>
+    <a href="#query" data-switch="query" aria-current="true">
+      {t.query.title}
+    </a>
+    <a href="#callback" data-switch="callback">
+      {t.callback.title}
+    </a>
+  </nav>
+
+  <h2 id="form-title" aria-live="polite">
+    {t.query.title}
+  </h2>
+
+  <form
+    id="contact-form"
+    action={site.apiUrl}
+    method="post"
+    novalidate
+    data-locale={locale}
+    data-text={JSON.stringify(text)}
+  >
+    <p class="note">{t.form.required}</p>
+    <Field
+      id="topic"
+      name="topic"
+      rule="topic"
+      label={t.form.topic}
+      type="select"
+      options={topicOptions}
+    />
+    <Field
+      id="name"
+      name="name"
+      rule="name"
+      label={t.form.name}
+      autocomplete="name"
+      maxlength={30}
+    />
+    <Field
+      id="phone"
+      name="phone"
+      rule="phone"
+      label={t.form.phone}
+      hint={t.form.phoneHint}
+      type="tel"
+      autocomplete="tel-national"
+    />
+    <Field
+      id="email"
+      name="email"
+      rule="email"
+      label={t.form.email}
+      type="email"
+      autocomplete="email"
+      only="query"
+    />
+    <Field
+      id="place"
+      name="place"
+      rule="place"
+      label={t.form.place}
+      type="select"
+      options={districtOptions}
+    />
+    <Field
+      id="message"
+      name="message"
+      rule="message"
+      label={t.form.message}
+      type="textarea"
+      rows={5}
+    />
+    <div class="trap" aria-hidden="true">
+      <label>
+        Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <p class="note">{t.form.consent}</p>
+    <button class="button" type="submit" disabled>
+      {t.query.submit}
+    </button>
+    <p class="status" data-status role="status" tabindex="-1"></p>
+    <noscript>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </noscript>
+  </form>
+</section>
 
 <script>
-  import '@/scripts/forms';
+  import '@/scripts/contact-form';
 </script>
 
 <style>
+  .switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 2px solid var(--maroon);
+    border-radius: 4px;
+  }
+
+  .switch a {
+    display: grid;
+    place-items: center;
+    padding: 0.65rem 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .switch a:hover {
+    background: var(--petal);
+  }
+
+  .switch a[aria-current] {
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  h2 {
+    margin-block: 1.75rem 0.75rem;
+  }
+
   form {
     display: grid;
     gap: 1.25rem;

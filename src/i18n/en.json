@@ -30,22 +30,21 @@
     "reachUs": "Reach us",
     "email": "Email",
     "instagram": "Instagram",
-    "facebook": "Facebook Page"
+    "facebook": "Facebook Page",
+    "choose": "How can we help you?"
   },
   "form": {
     "required": "Fields marked * are required.",
     "name": "Name",
     "phone": "Contact Number",
     "email": "Email",
-    "place": "Place",
+    "place": "District",
     "topic": "Topic",
     "message": "Message",
     "consent": "Your contact number and email will be used only to contact you with guidance. They will never be used anywhere else or for any other purpose.",
     "sending": "Sending…",
     "phoneHint": "10-digit mobile number",
-    "emailHint": "you@example.com",
-    "placeHint": "Your town / place",
-    "messageHint": "Write your question or message"
+    "placeHint": "Select your district"
   },
   "query": {
     "title": "Send your query",
@@ -55,7 +54,6 @@
   },
   "callback": {
     "title": "Request a call back",
-    "placeOptional": "Place (optional)",
     "help": "What help you need?",
     "submit": "Request call back",
     "success": "Thank you! Your request has been received. We will call you back soon.",
@@ -68,8 +66,7 @@
     "phoneFormat": "Enter a valid 10-digit Indian mobile number starting with 6-9.",
     "emailRequired": "Email is required.",
     "emailFormat": "Enter a valid email address.",
-    "placeRequired": "Place is required.",
-    "placeLength": "Place can be at most 200 characters.",
+    "placeRequired": "Please select your district.",
     "topicRequired": "Please select a topic.",
     "messageRequired": "Message is required.",
     "helpRequired": "Please tell us what help you need.",

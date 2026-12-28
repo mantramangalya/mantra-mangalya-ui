@@ -1,9 +1,7 @@
 ---
 import { site } from '@/config/site';
-import { topics } from '@/config/topics';
 import { getDictionary, type Locale } from '@/i18n';
 import ContactForm from './ContactForm.astro';
-import Field from './Field.astro';
 
 interface Props {
   locale: Locale;
@@ -19,165 +17,39 @@ const channels = [
 ---
 
 <div class="wrap page">
-  <div class="intro">
-    <h1>{t.nav.contact}</h1>
-    <ul>
-      <li>
-        <a href="#query">{t.query.title}</a>
-      </li>
-      <li>
-        <a href="#callback">{t.callback.title}</a>
-      </li>
-    </ul>
-  </div>
-
-  <section class="query" id="query" aria-labelledby="query-title">
-    <h2 id="query-title">{t.query.title}</h2>
-    <ContactForm kind="query" locale={locale}>
-      <Field
-        id="query-name"
-        name="name"
-        rule="name"
-        label={t.form.name}
-        autocomplete="name"
-        maxlength={30}
-      />
-      <Field
-        id="query-phone"
-        name="phone"
-        rule="phone"
-        label={t.form.phone}
-        hint={t.form.phoneHint}
-        type="tel"
-        autocomplete="tel-national"
-      />
-      <Field
-        id="query-email"
-        name="email"
-        rule="email"
-        label={t.form.email}
-        type="email"
-        autocomplete="email"
-      />
-      <Field
-        id="query-place"
-        name="place"
-        rule="place"
-        label={t.form.place}
-        hint={t.form.placeHint}
-        autocomplete="address-level2"
-        maxlength={200}
-      />
-      <Field
-        id="query-topic"
-        name="topic"
-        rule="topic"
-        label={t.form.topic}
-        type="select"
-        options={topics.map((topic) => ({ value: topic.value, label: topic[locale] }))}
-      />
-      <Field
-        id="query-message"
-        name="message"
-        rule="message"
-        label={t.form.message}
-        hint={t.form.messageHint}
-        type="textarea"
-        rows={5}
-      />
-    </ContactForm>
+  <h1>{t.nav.contact}</h1>
+  <ContactForm locale={locale} />
+  <section class="channels" aria-labelledby="channels-title">
+    <h2 id="channels-title">{t.contact.reachUs}</h2>
+    <dl>
+      {channels.map((channel) => (
+        <div>
+          <dt>{channel.label}</dt>
+          <dd>
+            <a href={channel.href} rel="noopener">
+              {channel.text}
+            </a>
+          </dd>
+        </div>
+      ))}
+    </dl>
   </section>
-
-  <div class="others">
-    <section class="callback" id="callback" aria-labelledby="callback-title">
-      <h2 id="callback-title">{t.callback.title}</h2>
-      <ContactForm kind="callback" locale={locale}>
-        <Field
-          id="callback-name"
-          name="name"
-          rule="name"
-          label={t.form.name}
-          autocomplete="name"
-          maxlength={30}
-        />
-        <Field
-          id="callback-phone"
-          name="phone"
-          rule="phone"
-          label={t.form.phone}
-          hint={t.form.phoneHint}
-          type="tel"
-          autocomplete="tel-national"
-        />
-        <Field
-          id="callback-place"
-          name="place"
-          rule="placeOptional"
-          label={t.callback.placeOptional}
-          autocomplete="address-level2"
-          maxlength={200}
-          required={false}
-        />
-        <Field
-          id="callback-help"
-          name="message"
-          rule="help"
-          label={t.callback.help}
-          type="textarea"
-          rows={3}
-          maxlength={200}
-        />
-      </ContactForm>
-    </section>
-
-    <section class="channels" aria-labelledby="channels-title">
-      <h2 id="channels-title">{t.contact.reachUs}</h2>
-      <dl>
-        {channels.map((channel) => (
-          <div>
-            <dt>{channel.label}</dt>
-            <dd>
-              <a href={channel.href} rel="noopener">
-                {channel.text}
-              </a>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  </div>
 </div>
 
 <style>
   .page {
     display: grid;
-    gap: 2.5rem clamp(2.5rem, 7vw, 6rem);
-    padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--section);
-  }
-
-  .intro ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 2rem;
-    margin-top: 0.75rem;
-  }
-
-  .intro a {
-    display: inline-block;
-    padding-block: 0.35rem;
-  }
-
-  h2 {
-    margin-bottom: 1rem;
-  }
-
-  .callback {
-    padding: clamp(1.25rem, 4vw, 2.25rem);
-    background: var(--petal);
+    gap: 1.5rem clamp(2.5rem, 7vw, 6rem);
+    padding-block: clamp(1rem, 3vw, 2.5rem) var(--section);
   }
 
   .channels {
-    margin-top: 2.5rem;
+    align-self: start;
+    margin-top: 2rem;
+  }
+
+  .channels h2 {
+    margin-bottom: 1rem;
   }
 
   dl > div {
@@ -196,15 +68,17 @@ const channels = [
 
   @media (min-width: 64rem) {
     .page {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
     }
 
-    .intro {
+    h1 {
       grid-column: 1 / -1;
     }
 
-    .intro ul {
-      display: none;
+    .channels {
+      margin-top: 0;
+      padding: 2rem;
+      background: var(--petal);
     }
   }
 </style>

@@ -3,6 +3,7 @@ import '@fontsource-variable/anek-kannada/index.css';
 import '@/styles/global.css';
 import fontKannada from '@fontsource-variable/anek-kannada/files/anek-kannada-kannada-wght-normal.woff2?url';
 import fontLatin from '@fontsource-variable/anek-kannada/files/anek-kannada-latin-wght-normal.woff2?url';
+import FloatingActions from '@/components/layout/FloatingActions.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import ShareLinks from '@/components/layout/ShareLinks.astro';
@@ -66,6 +67,7 @@ const fullTitle = `${title} | ${t.site.name}`;
     </main>
     <ShareLinks locale={locale} url={canonical} title={fullTitle} />
     <Footer locale={locale} />
+    <FloatingActions locale={locale} page={page} />
     {site.analytics.enabled && <script>
       import '@/scripts/analytics';
     </script>}
