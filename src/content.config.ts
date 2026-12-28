@@ -118,4 +118,31 @@ const videos = defineCollection({
   schema: z.object({ order: z.number(), url: z.url(), title: bilingual }),
 });
 
-export const collections = { about, quotes, downloads, steps, marriageCode, faq, videos };
+const feature = z.object({
+  order: z.number(),
+  title: bilingual,
+  text: bilingual,
+  video: z.url().optional(),
+});
+
+const celebrities = defineCollection({
+  loader: listFile('src/content/home/celebrities.yaml'),
+  schema: feature,
+});
+
+const mainstream = defineCollection({
+  loader: listFile('src/content/home/mainstream.yaml'),
+  schema: feature,
+});
+
+export const collections = {
+  celebrities,
+  mainstream,
+  about,
+  quotes,
+  downloads,
+  steps,
+  marriageCode,
+  faq,
+  videos,
+};

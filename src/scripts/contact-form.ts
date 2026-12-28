@@ -157,6 +157,7 @@ function setup(form: HTMLFormElement) {
       button.textContent = text[formKind(topic.value)].submit;
       const reasons = {
         rejected: version.failure,
+        duplicate: version.failure,
         offline: text.errors.offline,
         unavailable: text.errors.serviceDown,
       };

@@ -14,6 +14,9 @@ interface Props {
   autocomplete?: HTMLAttributes<'input'>['autocomplete'];
   maxlength?: number;
   rows?: number;
+  inputmode?: HTMLAttributes<'input'>['inputmode'];
+  /** Leaves out the star. */
+  optional?: boolean;
   /** Shows the field only in this version of the form. */
   only?: FormKind;
 }
@@ -29,13 +32,15 @@ const {
   autocomplete,
   maxlength,
   rows,
+  inputmode,
   only,
+  optional = false,
 } = Astro.props;
 
 const shared = {
   id,
   name,
-  required: true,
+  required: !optional,
   'data-rule': rule,
   'aria-describedby': hint ? `${id}-hint ${id}-error` : `${id}-error`,
 };
@@ -44,9 +49,11 @@ const shared = {
 <div class="field" data-only={only}>
   <label for={id}>
     <span data-label>{label}</span>
-    <span class="star" aria-hidden="true">
-      *
-    </span>
+    {!optional && (
+      <span class="star" aria-hidden="true">
+        *
+      </span>
+    )}
   </label>
   {hint && (
     <p class="hint" id={`${id}-hint`}>
@@ -62,7 +69,13 @@ const shared = {
   ) : type === 'textarea' ? (
     <textarea {...shared} rows={rows} maxlength={maxlength} />
   ) : (
-    <input {...shared} type={type} autocomplete={autocomplete} maxlength={maxlength} />
+    <input
+      {...shared}
+      type={type}
+      inputmode={inputmode}
+      autocomplete={autocomplete}
+      maxlength={maxlength}
+    />
   )}
   <p class="error" id={`${id}-error`} aria-live="polite"></p>
 </div>

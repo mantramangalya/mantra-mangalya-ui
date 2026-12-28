@@ -19,7 +19,22 @@ export interface Comment {
   reply?: string;
   replyDate?: string;
 }
+export interface Bilingual {
+  kn?: string;
+  en?: string;
+}
+/** A row of the CommunityMessages tab. */
+export interface Message {
+  id?: string;
+  section?: string;
+  name?: Bilingual;
+  profession?: Bilingual;
+  place?: Bilingual;
+  message?: Bilingual;
+  photo?: string;
+}
 interface Lists {
+  messages: Message;
   venues: Venue;
   guests: Guest;
   comments: Comment;
@@ -50,6 +65,8 @@ export async function loadList<K extends keyof Lists>(
     const response = await fetch(`${url}?action=${list}`, { redirect: 'follow' });
     const result = await response.json();
     if (!response.ok || !result || result.ok === false) throw new Error('rejected');
+    // An older backend that does not know this list yet answers without it.
+    if (list === 'messages' && !result.messages) throw new Error('not available');
     const rows: Lists[K][] = result[list] ?? [];
     onData(rows);
     try {

@@ -25,12 +25,31 @@ export const validators = {
           ? null
           : 'nameLetters',
   comment: (v) => (!v ? 'commentRequired' : lengthBetween(v, 3, 500) ? null : 'commentLength'),
+  profession: (v) => (!v ? 'required' : lengthBetween(v, 2, 50) ? null : 'professionLength'),
+  optionalEmail: (v): ErrorKey | null => (v ? validators.email(v) : null),
+  marriageDate: (v) => {
+    if (!v) return 'required';
+    const [, day, month, year] = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(v)?.map(Number) ?? [];
+    const date = new Date(year, month - 1, day);
+    if (!(year >= 1900) || date.getMonth() !== month - 1 || date.getDate() !== day)
+      return 'dateFormat';
+    return date > new Date() ? 'dateFuture' : null;
+  },
+  marriagePlace: (v) => (!v ? 'required' : lengthBetween(v, 3, 50) ? null : 'marriagePlaceLength'),
+  experience: (v) => (!v || lengthBetween(v, 3, 500) ? null : 'experienceLength'),
+  choice: (v) => (v ? null : 'required'),
 } satisfies Record<string, Validator>;
 
 export type ValidatorName = keyof typeof validators;
 
 export const validate = (rule: ValidatorName, value: string): ErrorKey | null =>
   validators[rule](value.trim());
+
+/** Adds the slashes while a date is typed as DD/MM/YYYY. */
+export const formatDate = (value: string): string => {
+  const digits = value.replace(/\D/g, '').slice(0, 8);
+  return [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('/');
+};
 
 /** Keeps digits only and drops a +91 or 0 prefix that phones often autofill. */
 export const normalisePhone = (value: string): string => {

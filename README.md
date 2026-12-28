@@ -2,7 +2,7 @@
 
 Website of Kuvempu Mantra Mangalya, in Kannada and English. Built with [Astro](https://astro.build) and hosted on Cloudflare Workers. Forms are saved to the existing Google Sheet through the existing Google Apps Script.
 
-**Rebuilt so far:** About, Guidance, Downloads and Contact. Other menu items open the current website.
+All pages are rebuilt. The steps to move mantramangalya.in here are in `docs/DEPLOYMENT.md`.
 
 ## What to edit
 
@@ -66,4 +66,4 @@ Kannada pages keep today's addresses (`/about/`). English pages are under `/en/`
 
 1. Create `src/pages/[...locale]/<page>.astro`, using `about.astro` as the pattern.
 2. Put its sections in `src/components/<page>/` and its text in `src/content/`.
-3. Set `rebuilt: true` for it in `src/config/navigation.ts`.
+3. Add it to `src/config/navigation.ts` if it belongs in the menu.

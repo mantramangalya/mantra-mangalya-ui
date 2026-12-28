@@ -1,0 +1,393 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import weddingPhoto from '@/assets/images/about/tejaswi-rajeshwari-maduve.webp';
+import kuvempu from '@/assets/images/home/kuvempu.webp';
+import JoinBand from '@/components/community/JoinBand.astro';
+import Messages from '@/components/community/Messages.astro';
+import { getDictionary, localePath, type Locale } from '@/i18n';
+import Features from './Features.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const about = (await getEntry('about', locale))!.data;
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) =>
+  a.data.order - b.data.order;
+const quotes = (await getCollection('quotes')).sort(byOrder);
+const celebrities = (await getCollection('celebrities')).sort(byOrder);
+const mainstream = (await getCollection('mainstream')).sort(byOrder);
+const explore = ['guidance', 'downloads', 'community'] as const;
+---
+
+<section class="hero">
+  <div class="wrap">
+    <div class="words">
+      <h1>{t.site.name}</h1>
+      <p>{t.home.lead}</p>
+      <div class="actions">
+        <a class="button light" href={localePath('/guidance/steps/', locale)}>
+          {t.home.start}
+        </a>
+        <a class="button outline" href={localePath('/contact/', locale)}>
+          {t.query.title}
+        </a>
+      </div>
+    </div>
+    <figure>
+      <Image
+        src={kuvempu}
+        alt={t.home.kuvempuAlt}
+        width={520}
+        widths={[360, 520, 800, 1122]}
+        sizes="(min-width: 64rem) 32rem, 100vw"
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <figcaption>{t.home.kuvempuCaption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap block intro" id="about">
+  <div>
+    <h2>{about.intro.title}</h2>
+    <div class="prose">
+      {about.intro.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+    <a class="next" href={localePath('/about/', locale)}>
+      {t.home.aboutMore}
+    </a>
+  </div>
+  <div id="ideals">
+    <h2>{about.ideals.title}</h2>
+    <ul class="ideals">
+      {about.ideals.items.map((ideal) => (
+        <li>{ideal.name}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="first">
+  <div class="wrap">
+    <Image
+      src={weddingPhoto}
+      alt={about.firstWedding.photoCaption}
+      width={560}
+      widths={[360, 560, 1080]}
+      sizes="(min-width: 64rem) 34rem, 92vw"
+      quality={72}
+    />
+    <div>
+      <h2>{t.home.firstDate}</h2>
+      <p>{t.home.firstText}</p>
+      <a class="next" href={localePath('/about/#first', locale)}>
+        {t.home.firstMore}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="explore-title">
+  <h2 id="explore-title">{t.home.explore}</h2>
+  <ul class="explore">
+    {explore.map((id) => (
+      <li>
+        <a href={localePath(`/${id}/`, locale)}>
+          <strong>{t.nav[id]}</strong>
+          <span>{t.home.exploreItems[id]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<Features locale={locale} id="celebrities" title={t.home.celebrities} items={celebrities} />
+<Features locale={locale} id="mainstream" title={t.home.mainstream} items={mainstream} />
+
+<section class="quotes" id="homeQuotes" aria-labelledby="quotes-title">
+  <div class="wrap">
+    <h2 id="quotes-title">{t.home.quotes}</h2>
+    <div class="pair" data-quotes>
+      {quotes.map((quote, index) => (
+        <figure hidden={index > 1}>
+          <blockquote>{quote.data.text[locale]}</blockquote>
+          <figcaption>{quote.data.author[locale]}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <a class="next" href={localePath('/about/#quotes', locale)}>
+      {t.home.moreQuotes}
+    </a>
+  </div>
+</section>
+
+<div class="wrap people">
+  <Messages locale={locale} id="opinions" title={t.community.people} section="Person" optional />
+</div>
+
+<section class="wrap block ask">
+  <h2>{t.home.askTitle}</h2>
+  <p>{t.home.askText}</p>
+  <a class="button" href={localePath('/contact/', locale)}>
+    {t.query.title}
+  </a>
+</section>
+<JoinBand locale={locale} />
+
+<script>
+  // Two different quotes on every visit.
+  const quotes = [...document.querySelectorAll<HTMLElement>('[data-quotes] figure')];
+  const first = Math.floor(Math.random() * quotes.length);
+  const second = (first + 1 + Math.floor(Math.random() * (quotes.length - 1))) % quotes.length;
+  quotes.forEach((quote, index) => (quote.hidden = index !== first && index !== second));
+</script>
+
+<style>
+  /* The green matches the garden behind Kuvempu, so photo and page become one. */
+  .hero {
+    background: var(--leaf);
+    color: #fff;
+  }
+
+  .hero .wrap {
+    display: grid;
+  }
+
+  .words {
+    padding-block: 2.25rem 2rem;
+  }
+
+  h1 {
+    color: #fff;
+  }
+
+  .words p {
+    max-width: 34rem;
+    margin-top: 0.9rem;
+    font-size: var(--step-1);
+    line-height: 1.6;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .light {
+    border-color: var(--marigold);
+    background: var(--marigold);
+    color: var(--maroon-dark);
+  }
+
+  .light:hover {
+    border-color: #fff;
+    background: #fff;
+  }
+
+  .outline {
+    border-color: #fff;
+    background: transparent;
+  }
+
+  .outline:hover {
+    background: #fff;
+    color: var(--leaf);
+  }
+
+  .hero figure {
+    position: relative;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .hero img {
+    width: 100%;
+    max-height: 30rem;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+
+  .hero figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 0.35rem 1rem;
+    background: var(--maroon);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .block {
+    padding-block: var(--section);
+  }
+
+  .intro {
+    display: grid;
+    gap: 2.5rem clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .prose {
+    margin-top: 0.75rem;
+  }
+
+  .next {
+    display: inline-block;
+    margin-top: 1rem;
+    padding-block: 0.3rem;
+    font-weight: 700;
+  }
+
+  .ideals {
+    margin-top: 0.75rem;
+  }
+
+  .ideals li {
+    padding: 0.6rem 0 0.6rem 2rem;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(
+        circle at 0.7rem 50%,
+        var(--maroon) 0.2rem,
+        var(--marigold) 0.22rem 0.5rem,
+        transparent 0.52rem
+      )
+      no-repeat;
+    font-weight: 600;
+  }
+
+  .first {
+    background: var(--petal);
+  }
+
+  .first .wrap {
+    display: grid;
+    gap: 1.5rem clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .first p {
+    max-width: 30rem;
+    font-size: var(--step-1);
+  }
+
+  .explore {
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .explore li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .explore a {
+    position: relative;
+    display: block;
+    padding: 1rem 2.5rem 1rem 0.5rem;
+    color: inherit;
+    line-height: 1.55;
+    text-decoration: none;
+  }
+
+  .explore a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    border: solid var(--maroon);
+    border-width: 2px 2px 0 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .explore a:hover {
+    background: var(--petal);
+  }
+
+  .explore strong {
+    display: block;
+    color: var(--maroon);
+    font-size: var(--step-1);
+  }
+
+  .explore span {
+    color: var(--ink-soft);
+  }
+
+  .quotes {
+    padding-block: var(--section);
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  .quotes h2,
+  .quotes a {
+    color: #fff;
+  }
+
+  .pair {
+    display: grid;
+    gap: 2rem clamp(2rem, 6vw, 5rem);
+    margin-block: 1.5rem 0.75rem;
+  }
+
+  .pair figure[hidden] {
+    display: none;
+  }
+
+  blockquote {
+    font-size: var(--step-1);
+    white-space: pre-line;
+  }
+
+  .pair figcaption {
+    margin-top: 0.75rem;
+    color: var(--marigold);
+    font-weight: 600;
+  }
+
+  .people > :global(.messages) {
+    padding-top: var(--section);
+  }
+
+  .ask p {
+    margin-block: 0.5rem 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .hero .wrap {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+    }
+
+    .hero figure {
+      margin: 0;
+    }
+
+    .hero img {
+      height: 36rem;
+      max-height: none;
+    }
+
+    .intro,
+    .first .wrap,
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .explore {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 2.5rem;
+    }
+  }
+</style>

@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import type { Locale } from '@/i18n';
-import { pageHref } from '@/lib/links';
+import { localePath, type Locale } from '@/i18n';
 import TopicHeader from './TopicHeader.astro';
 
 interface Props {
@@ -29,7 +28,7 @@ const parts = (await getCollection('steps')).sort((a, b) => a.data.order - b.dat
               {item.tag && <span class="tag">{item.tag[locale]}</span>}
             </h3>
             <p>{item.text[locale]}</p>
-            {item.link && <a href={pageHref(item.link.to, locale)}>{item.link[locale]}</a>}
+            {item.link && <a href={localePath(item.link.to, locale)}>{item.link[locale]}</a>}
           </li>
         ))}
       </ol>

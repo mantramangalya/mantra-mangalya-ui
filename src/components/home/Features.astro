@@ -1,0 +1,142 @@
+---
+/** Photo, short write-up and optional video link. Used for well-known couples, films and events. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  id: string;
+  title: string;
+  items: {
+    id: string;
+    data: { title: Record<Locale, string>; text: Record<Locale, string>; video?: string };
+  }[];
+}
+
+const { locale, id, title, items } = Astro.props;
+const t = getDictionary(locale);
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/home/*.webp', {
+  eager: true,
+});
+const photo = (name: string) => {
+  const file = files[`/src/assets/images/home/${name}.webp`];
+  if (!file) throw new Error(`Photo missing: src/assets/images/home/${name}.webp`);
+  return file.default;
+};
+---
+
+<section class="wrap" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <ul>
+    {items.map((item) => (
+      <li>
+        <Image
+          src={photo(item.id)}
+          alt=""
+          width={380}
+          widths={[360, 760]}
+          sizes="(min-width: 64rem) 23rem, (min-width: 48rem) 46vw, 92vw"
+          quality={74}
+        />
+        <h3>{item.data.title[locale]}</h3>
+        <details>
+          <summary>
+            <span class="start">{item.data.text[locale]}</span>
+            <span class="more">{t.common.readMore}</span>
+            <span class="less">{t.common.showLess}</span>
+          </summary>
+          <p>{item.data.text[locale]}</p>
+        </details>
+        {item.data.video && (
+          <a href={item.data.video} target="_blank" rel="noopener">
+            {t.home.watch}
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    padding-bottom: var(--section);
+  }
+
+  ul {
+    display: grid;
+    gap: 2.25rem 2rem;
+    margin-top: 1.5rem;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  h3 {
+    margin-top: 0.8rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .start {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ink-soft);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .more,
+  .less,
+  a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--maroon);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* The full text comes first, then the way to close it. */
+  details[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [open] .start,
+  [open] .more,
+  .less {
+    display: none;
+  }
+
+  [open] .less {
+    display: inline-block;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

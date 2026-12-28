@@ -93,7 +93,13 @@
     "offline": "You appear to be offline. Please check your internet connection and try again.",
     "nameLetters": "Please use only letters and spaces.",
     "commentRequired": "Please write your comment.",
-    "commentLength": "Comment must be 3 to 500 characters."
+    "commentLength": "Comment must be 3 to 500 characters.",
+    "required": "This is required.",
+    "professionLength": "Profession must be 2 to 50 characters.",
+    "dateFormat": "Enter a real date as DD/MM/YYYY.",
+    "dateFuture": "The date cannot be in the future.",
+    "marriagePlaceLength": "Place must be 3 to 50 characters.",
+    "experienceLength": "This must be 3 to 500 characters."
   },
   "share": {
     "title": "Share this page",
@@ -111,7 +117,7 @@
   },
   "notFound": {
     "title": "This page was not found",
-    "link": "Go to the About page"
+    "link": "Go to the Home page"
   },
   "downloads": {
     "description": "Marriage code, invitations, book, portraits and logo",
@@ -185,5 +191,64 @@
     "submit": "Send comment",
     "success": "Thank you! Your comment has reached us and will appear here after approval.",
     "failure": "Sorry, we could not send it. Please try again later."
+  },
+  "home": {
+    "title": "Kuvempu Mantra Mangalya: a simple, universal wedding",
+    "description": "A simple wedding beyond caste, religion and language, conceived by Kuvempu. Wedding steps, marriage code, venues and the experiences of couples.",
+    "lead": "A simple wedding beyond caste, religion and language. Rashtrakavi Kuvempu’s gift to society.",
+    "start": "See the wedding steps",
+    "kuvempuAlt": "Rashtrakavi Kuvempu",
+    "kuvempuCaption": "Rashtrakavi Kuvempu",
+    "aboutMore": "Learn more",
+    "firstDate": "27 November 1966",
+    "firstText": "The first Mantra Mangalya wedding, held at Chitrakoota near Mudigere",
+    "firstMore": "Read the story of the first wedding",
+    "explore": "What do you need?",
+    "exploreItems": {
+      "guidance": "Wedding steps, marriage code, venues, photos and common questions",
+      "downloads": "Invitation samples, the book, portraits and the logo",
+      "community": "Photos and experiences of Mantra Mangalya couples"
+    },
+    "celebrities": "Well-known people married the Mantra Mangalya way",
+    "mainstream": "Mantra Mangalya in films and events",
+    "watch": "Watch video",
+    "quotes": "Quotes from great personalities",
+    "moreQuotes": "See more quotes",
+    "askTitle": "Planning your own Mantra Mangalya wedding?",
+    "askText": "Send us your questions and we will help you."
+  },
+  "community": {
+    "description": "The family of couples who married the Mantra Mangalya way",
+    "photoAlt": "Mantra Mangalya couple, photo {n}",
+    "couples": "What our community says",
+    "people": "What people say",
+    "more": "More experiences",
+    "loading": "Loading…",
+    "none": "These will appear here soon.",
+    "error": "This could not be loaded right now. Please try again after some time."
+  },
+  "join": {
+    "title": "Join the Mantra Mangalya community",
+    "text": "Did you marry the Mantra Mangalya way? Be a part of our family.",
+    "button": "Join the community",
+    "personal": "About you",
+    "contact": "Contact details",
+    "marriage": "Your wedding",
+    "spouse": "Spouse’s name",
+    "profession": "Profession",
+    "email": "Email (if you have one)",
+    "date": "Date of marriage",
+    "dateHint": "Day/month/year, for example 27/11/2020",
+    "place": "Place of marriage",
+    "placeHint": "Town, area or full address",
+    "message": "Your experience or words to the community (optional)",
+    "help": "Would you like to guide and conduct weddings for people who want to marry the Mantra Mangalya way?",
+    "yes": "Yes",
+    "no": "No",
+    "consent": "Your contact details are used only to communicate with you. They will not be shared with anyone else.",
+    "submit": "Join",
+    "success": "Thank you! You have joined the Mantra Mangalya community.",
+    "failure": "Sorry, we could not send your details. Please try again after some time.",
+    "duplicate": "Details for this mobile number already exist. To change them, please tell us through the Contact page."
   }
 }

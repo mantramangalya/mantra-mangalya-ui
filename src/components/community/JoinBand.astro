@@ -1,0 +1,31 @@
+---
+import { getDictionary, localePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<section>
+  <div class="wrap">
+    <h2>{t.join.title}</h2>
+    <p>{t.join.text}</p>
+    <a class="button" href={localePath('/community/join/', locale)}>
+      {t.join.button}
+    </a>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    background: var(--petal);
+  }
+
+  p {
+    margin-block: 0.5rem 1.5rem;
+  }
+</style>

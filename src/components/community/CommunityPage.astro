@@ -1,0 +1,49 @@
+---
+import PhotoGrid from '@/components/ui/PhotoGrid.astro';
+import { getDictionary, type Locale } from '@/i18n';
+import { couplePhotos } from '@/lib/gallery';
+import JoinBand from './JoinBand.astro';
+import Messages from './Messages.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<div class="wrap page">
+  <div>
+    <h1>{t.nav.community}</h1>
+    <p class="lead">{t.community.description}</p>
+    <PhotoGrid
+      locale={locale}
+      photos={couplePhotos}
+      alt={t.community.photoAlt}
+      downloadName="mantra-mangalya-couple"
+      pageSize={6}
+    />
+  </div>
+  <Messages locale={locale} id="says" title={t.community.couples} section="Couple" />
+  <Messages locale={locale} id="opinions" title={t.community.people} section="Person" />
+</div>
+<JoinBand locale={locale} />
+
+<style>
+  .page {
+    display: grid;
+    gap: var(--section);
+    padding-block: clamp(1rem, 3vw, 2.5rem) var(--section);
+  }
+
+  .page > :global(*) {
+    min-width: 0;
+  }
+
+  .lead {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+    font-size: var(--step-1);
+  }
+</style>

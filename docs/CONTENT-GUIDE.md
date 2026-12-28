@@ -56,6 +56,30 @@ Remove the location from phone photos before adding them, because it can show wh
 After changing the marriage code, the Word file updates by itself. The PDF needs one more step on a
 computer with Chrome: `npm run build && npm run pdf`. The tests fail if this is forgotten.
 
+## Change the Community page
+
+Messages from couples and other people are in the **CommunityMessages** tab of the Google Sheet.
+
+| Column  | What to write                                                             |
+| ------- | ------------------------------------------------------------------------- |
+| Section | `Couple` or `Person`                                                      |
+| Message | Press Alt + Enter for a new line. Text inside "double quotes" shows bold. |
+| Photo   | A file name from `public/images/community/`, or a full `https://` link    |
+| Enabled | `Y` shows the message, `N` hides it                                       |
+
+If only one language is filled in, both languages show it. The couple photos at the top of the page
+are the files in `src/assets/images/couples/`.
+
+The backend part is in `docs/apps-script/community-messages.gs`.
+
+## Change the Home page
+
+- Well-known couples: `src/content/home/celebrities.yaml`
+- Films and events: `src/content/home/mainstream.yaml`
+- Their photos: `src/assets/images/home/`, with the entry's `id` as the file name
+- Introduction, core ideals and quotes come from the About page files.
+- The picture for Google and shared links: `public/kuvempu-mantra-mangalya.jpg` (1200 x 630)
+
 ## Add a file to Downloads
 
 1. Upload it to a folder inside `src/assets/downloads/`.

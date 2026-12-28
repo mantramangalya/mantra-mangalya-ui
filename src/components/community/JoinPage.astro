@@ -1,0 +1,229 @@
+---
+import Field from '@/components/contact/Field.astro';
+import { districts, outsideKarnataka } from '@/config/districts';
+import { site } from '@/config/site';
+import { getDictionary, localePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const districtOptions = [
+  { value: '', label: t.form.placeHint },
+  ...districts
+    .map((district) => ({ value: district.en, label: district[locale] }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale)),
+  { value: outsideKarnataka.en, label: outsideKarnataka[locale] },
+];
+const text = { ...t.join, errors: t.errors, sending: t.form.sending };
+---
+
+<div class="wrap page">
+  <a class="back" href={localePath('/community/', locale)}>
+    {t.nav.community}
+  </a>
+  <h1>{t.join.title}</h1>
+  <p class="lead">{t.join.text}</p>
+
+  <form
+    id="join-form"
+    novalidate
+    data-api={site.apiUrl}
+    data-locale={locale}
+    data-text={JSON.stringify(text)}
+  >
+    <p class="note">{t.form.required}</p>
+    <fieldset>
+      <legend>{t.join.personal}</legend>
+      <Field
+        id="name"
+        name="name"
+        rule="commentName"
+        label={t.form.name}
+        autocomplete="name"
+        maxlength={30}
+      />
+      <Field id="spouse" name="spouse" rule="commentName" label={t.join.spouse} maxlength={30} />
+      <Field
+        id="profession"
+        name="profession"
+        rule="profession"
+        label={t.join.profession}
+        maxlength={50}
+      />
+    </fieldset>
+    <fieldset>
+      <legend>{t.join.contact}</legend>
+      <Field
+        id="phone"
+        name="phone"
+        rule="phone"
+        label={t.form.phone}
+        hint={t.form.phoneHint}
+        type="tel"
+        autocomplete="tel-national"
+      />
+      <Field
+        id="email"
+        name="email"
+        rule="optionalEmail"
+        label={t.join.email}
+        type="email"
+        autocomplete="email"
+        optional
+      />
+      <Field
+        id="district"
+        name="district"
+        rule="place"
+        label={t.form.place}
+        type="select"
+        options={districtOptions}
+      />
+      <p class="note">{t.join.consent}</p>
+    </fieldset>
+    <fieldset>
+      <legend>{t.join.marriage}</legend>
+      <Field
+        id="date"
+        name="date"
+        rule="marriageDate"
+        label={t.join.date}
+        hint={t.join.dateHint}
+        inputmode="numeric"
+        maxlength={10}
+      />
+      <Field
+        id="place"
+        name="place"
+        rule="marriagePlace"
+        label={t.join.place}
+        hint={t.join.placeHint}
+        maxlength={50}
+      />
+      <Field
+        id="message"
+        name="message"
+        rule="experience"
+        label={t.join.message}
+        type="textarea"
+        rows={5}
+        maxlength={500}
+        optional
+      />
+      <Field
+        id="help"
+        name="help"
+        rule="choice"
+        label={t.join.help}
+        type="select"
+        options={[
+          { value: 'N', label: t.join.no },
+          { value: 'Y', label: t.join.yes },
+        ]}
+      />
+    </fieldset>
+    <div class="trap" aria-hidden="true">
+      <label>
+        Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <button class="button" type="submit" disabled>
+      {t.join.submit}
+    </button>
+    <p class="result" data-result role="status" tabindex="-1"></p>
+  </form>
+</div>
+
+<script>
+  import '@/scripts/join-form';
+</script>
+
+<style>
+  .page {
+    padding-block: clamp(1rem, 3vw, 2.5rem) var(--section);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 0.2rem;
+    font-weight: 600;
+  }
+
+  .back::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.45em;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: rotate(45deg);
+  }
+
+  .lead {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+    font-size: var(--step-1);
+  }
+
+  form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 46rem;
+    margin-top: 1.75rem;
+  }
+
+  fieldset {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    color: var(--maroon);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .note {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .button {
+    justify-self: start;
+    min-width: 12rem;
+  }
+
+  .result:empty {
+    display: none;
+  }
+
+  .result {
+    padding: 0.8rem 1rem;
+    border-left: 5px solid var(--leaf);
+    background: #eaf4ec;
+  }
+
+  .result[data-failed] {
+    border-color: var(--error);
+    background: #fdeceb;
+  }
+</style>

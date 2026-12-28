@@ -1,0 +1,20 @@
+---
+import JoinPage from '@/components/community/JoinPage.astro';
+import { getDictionary, localeStaticPaths } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  page="community"
+  path="/community/join/"
+  title={t.join.title}
+  description={t.join.text}
+>
+  <JoinPage locale={locale} />
+</BaseLayout>

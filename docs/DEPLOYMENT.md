@@ -29,16 +29,13 @@ The name must match `name` in `wrangler.jsonc`. The site then opens at `https://
 - Send one query and one call back request, check both rows in the Google Sheet, then delete them.
 - Check that the confirmation email arrives.
 
-## Do not move mantramangalya.in yet
+## Move mantramangalya.in here
 
-Only About and Contact are here. Home, Guidance, Downloads and Community still run on GitHub Pages, and their menu links point there. Moving the domain now would break them.
+All pages are rebuilt. Before moving the domain, check every page on the workers.dev address, and make sure the messages from the Google Sheet show on Community.
 
-When every page is rebuilt:
-
-1. In `src/config/navigation.ts`, set every page to `rebuilt: true`.
-2. In `src/config/site.ts`, set `allowSearchEngines` to `true` and `analytics.enabled` to `true`.
-3. In `public/_redirects`, remove the lines for `/` and `/en/`, which send visitors to About until there is a Home page.
-4. Move the domain's DNS to Cloudflare and add it to this Worker as a custom domain.
+1. In `src/config/site.ts`, set `allowSearchEngines` to `true` and `analytics.enabled` to `true`.
+2. Move the domain's DNS to Cloudflare and add it to this Worker as a custom domain.
+3. In Google Search Console, submit `https://mantramangalya.in/sitemap-index.xml` and ask Google to index the Home page again. Google then starts to pick up the picture of Kuvempu; this can take days or weeks.
 
 ## Email wording
 

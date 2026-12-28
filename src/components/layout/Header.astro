@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import logo from '@/assets/images/brand/logo.png';
 import { navigation, type PageId } from '@/config/navigation';
-import { pageHref } from '@/lib/links';
 import { getDictionary, localePath, otherLocale, type Locale } from '@/i18n';
 
 interface Props {
@@ -17,7 +16,7 @@ const other = otherLocale(locale);
 const links = navigation.map((item) => ({
   id: item.id,
   label: t.nav[item.id],
-  href: pageHref(item.path, locale),
+  href: localePath(item.path, locale),
 }));
 ---
 

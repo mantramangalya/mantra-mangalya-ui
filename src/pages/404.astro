@@ -20,7 +20,7 @@ import { getDictionary, localePath, locales } from '@/i18n';
         return (
           <section lang={locale}>
             <h1>{t.title}</h1>
-            <a href={localePath('/about/', locale)}>{t.link}</a>
+            <a href={localePath('/', locale)}>{t.link}</a>
           </section>
         );
       })}

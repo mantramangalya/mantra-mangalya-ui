@@ -1,0 +1,176 @@
+---
+/**
+ * Messages from the CommunityMessages tab of the Google Sheet.
+ * With `optional`, the section stays out of sight until there is something to show.
+ */
+import { site } from '@/config/site';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  id: string;
+  title: string;
+  /** Value of the "Section" column. */
+  section: 'Couple' | 'Person';
+  optional?: boolean;
+}
+
+const { locale, id, title, section, optional = false } = Astro.props;
+const t = getDictionary(locale);
+const text = { ...t.community, readMore: t.common.readMore, showLess: t.common.showLess };
+---
+
+<section
+  class="messages"
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-messages={section}
+  data-api={site.apiUrl}
+  data-locale={locale}
+  data-text={JSON.stringify(text)}
+  hidden={optional}
+>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <ul data-rows></ul>
+  <p class="state" data-state role="status">
+    {t.community.loading}
+  </p>
+  <button class="button button-quiet" type="button" data-more hidden>
+    {t.community.more}
+  </button>
+  <template>
+    <li>
+      <div class="by">
+        <span class="photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.5-4.5 3.5-7 8-7s7.5 2.5 8 7"></path>
+          </svg>
+        </span>
+        <div>
+          <h3></h3>
+          <p data-about></p>
+        </div>
+      </div>
+      <p class="text" data-message></p>
+      <button class="toggle" type="button" aria-expanded="false" hidden></button>
+    </li>
+  </template>
+</section>
+
+<script>
+  import '@/scripts/messages';
+</script>
+
+<style>
+  .messages[hidden],
+  [hidden] {
+    display: none;
+  }
+
+  ul {
+    display: grid;
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    margin-top: 1.5rem;
+  }
+
+  li {
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--marigold);
+    overflow-wrap: anywhere;
+  }
+
+  .by {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .photo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--petal);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  svg {
+    width: 2.5rem;
+    fill: none;
+    stroke: var(--maroon);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  h3 {
+    color: var(--maroon);
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+
+  [data-about],
+  .state {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .text {
+    margin-top: 1rem;
+    white-space: pre-line;
+  }
+
+  li:not([data-open]) .text {
+    display: -webkit-box;
+    white-space: normal;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+  }
+
+  .toggle {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--maroon);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+
+  .state {
+    margin-top: 1rem;
+  }
+
+  .state:empty {
+    display: none;
+  }
+
+  [data-more] {
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* A single message uses the width instead of leaving half the row empty. */
+    li:only-child {
+      grid-column: 1 / -1;
+      max-width: 52rem;
+    }
+  }
+</style>

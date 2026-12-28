@@ -1,7 +1,7 @@
 import type { Dictionary, Locale } from '../i18n';
 import { buildComment, sendForm } from '../lib/api.ts';
 import { loadList, type Comment } from '../lib/sheet.ts';
-import { validate, type ValidatorName } from '../lib/validation.ts';
+import { setupSimpleForm } from './simple-form.ts';
 
 type Text = Dictionary['comments'] & { errors: Dictionary['errors']; sending: string };
 
@@ -114,63 +114,9 @@ function setupList(root: HTMLElement) {
 
 function setupForm(root: HTMLElement) {
   const text: Text = JSON.parse(root.dataset.text!);
-  const form = root.querySelector('form')!;
-  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const result = form.querySelector<HTMLElement>('[data-result]')!;
-  const trap = form.querySelector<HTMLInputElement>('[name="website"]')!;
-  const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-rule]')];
-
-  const check = (field: HTMLInputElement | HTMLTextAreaElement): boolean => {
-    const error = validate(field.dataset.rule as ValidatorName, field.value);
-    field.setAttribute('aria-invalid', String(Boolean(error)));
-    document.getElementById(`${field.id}-error`)!.textContent = error ? text.errors[error] : '';
-    return !error;
-  };
-  for (const field of fields) {
-    field.addEventListener('input', () => {
-      if (field.getAttribute('aria-invalid') === 'true') check(field);
-    });
-  }
-
-  const show = (message: string, failed: boolean) => {
-    result.toggleAttribute('data-failed', failed);
-    result.textContent = message;
-    result.focus();
-  };
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (button.disabled) return;
-    result.textContent = '';
-    const invalid = fields.filter((field) => !check(field));
-    if (invalid.length) {
-      invalid[0].focus();
-      return;
-    }
-    if (trap.value) {
-      show(text.failure, true);
-      return;
-    }
-    button.disabled = true;
-    button.textContent = text.sending;
-    const [name, comment] = fields.map((field) => field.value);
-    const sent = await sendForm(
-      root.dataset.api!,
-      buildComment(name, comment, root.dataset.locale as Locale),
-    );
-    button.disabled = false;
-    button.textContent = text.submit;
-    if (sent === 'ok') {
-      form.reset();
-      show(text.success, false);
-    } else {
-      const reasons = {
-        rejected: text.failure,
-        offline: text.errors.offline,
-        unavailable: text.errors.serviceDown,
-      };
-      show(reasons[sent], true);
-    }
+  setupSimpleForm(root.querySelector('form')!, {
+    url: root.dataset.api!,
+    text: { ...text, duplicate: text.failure },
+    build: (values) => buildComment(values.name, values.comment, root.dataset.locale as Locale),
   });
-  button.disabled = false;
 }

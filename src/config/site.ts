@@ -6,9 +6,6 @@ export const site = {
   /** Public address of the website, without a slash at the end. */
   url: 'https://mantramangalya.in',
 
-  /** The current website. Menu items that are not rebuilt yet open there. */
-  currentSiteUrl: 'https://mantramangalya.in',
-
   /**
    * Keep false while this site is only on its workers.dev test address, so search
    * engines do not list it twice. Change to true when mantramangalya.in points here.

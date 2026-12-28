@@ -1,11 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
-import PhotoViewer from '@/components/ui/PhotoViewer.astro';
+import PhotoGrid from '@/components/ui/PhotoGrid.astro';
 import ShowMore from '@/components/ui/ShowMore.astro';
 import { getDictionary, type Locale } from '@/i18n';
 import { galleryPhotos } from '@/lib/gallery';
-import { chunk } from '@/lib/pages';
 import { fill } from '@/lib/text';
 import TopicHeader from './TopicHeader.astro';
 
@@ -15,18 +13,9 @@ interface Props {
 
 /** How many are shown first, and added with each press of "More". */
 const VIDEOS = 4;
-const PHOTOS = 6;
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-
-const photos = await Promise.all(
-  galleryPhotos.map(async (src, index) => ({
-    src,
-    alt: fill(t.gallery.photoAlt, { n: index + 1 }),
-    full: (await getImage({ src, width: Math.min(src.width, 1600), quality: 80 })).src,
-  })),
-);
 
 const sites = {
   'youtube.com': 'YouTube',
@@ -77,32 +66,15 @@ const videos = (await getCollection('videos'))
 
   <section id="photos">
     <h2>{t.gallery.photos}</h2>
-    <div id="photo-list">
-      {chunk(photos, PHOTOS).map((group, part) => (
-        <div class="photos" data-later={part || undefined}>
-          {group.map((photo, index) => (
-            <a
-              href={photo.full}
-              data-photo={`mantra-mangalya-wedding-${part * PHOTOS + index + 1}.webp`}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={380}
-                widths={[240, 380, 760]}
-                sizes="(min-width: 64rem) 23rem, (min-width: 48rem) 30vw, 46vw"
-                quality={70}
-              />
-            </a>
-          ))}
-        </div>
-      ))}
-    </div>
-    {photos.length > PHOTOS && <ShowMore list="photo-list" label={t.gallery.morePhotos} />}
+    <PhotoGrid
+      locale={locale}
+      photos={galleryPhotos}
+      alt={t.gallery.photoAlt}
+      downloadName="mantra-mangalya-wedding"
+      pageSize={6}
+    />
   </section>
 </div>
-
-<PhotoViewer locale={locale} />
 
 <script>
   // A video picture that cannot be loaded leaves the plain tile.
@@ -180,39 +152,9 @@ const videos = (await getCollection('videos'))
     font-size: 1rem;
   }
 
-  #photo-list {
-    margin-top: 1.25rem;
-  }
-
-  .photos {
-    columns: 2;
-    column-gap: 0.75rem;
-  }
-
-  .photos a {
-    display: block;
-    margin-bottom: 0.75rem;
-    break-inside: avoid;
-    cursor: zoom-in;
-  }
-
-  .photos img {
-    width: 100%;
-    border-radius: 4px;
-  }
-
   @media (min-width: 48rem) {
     .videos {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .photos {
-      columns: 3;
-      column-gap: 1rem;
-    }
-
-    .photos a {
-      margin-bottom: 1rem;
     }
   }
 

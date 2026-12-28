@@ -30,7 +30,35 @@ export function buildPayload(values: FormValues, locale: Locale) {
   };
 }
 
-export type SendResult = 'ok' | 'rejected' | 'offline' | 'unavailable';
+export type SendResult = 'ok' | 'duplicate' | 'rejected' | 'offline' | 'unavailable';
+
+/** A couple joining the community. Saved to the CommunityPeopleInfo tab. */
+export function buildJoin(
+  values: FormValues,
+  districtLabel: string,
+  helpLabel: string,
+  locale: Locale,
+) {
+  const get = (key: string) => (values[key] ?? '').trim();
+  return {
+    type: 'community',
+    'Couple Id': newId(),
+    Name: get('name'),
+    'Spouse Name': get('spouse'),
+    Profession: get('profession'),
+    'Contact Number': get('phone'),
+    Email: get('email'),
+    District: get('district'),
+    DistrictDisplay: districtLabel,
+    'Marriage Date': get('date'),
+    'Marriage Place': get('place'),
+    Message: get('message'),
+    'Community Help': get('help'),
+    'Community HelpDisplay': helpLabel,
+    Language: locale === 'kn' ? 'Kannada' : 'English',
+    lang: locale,
+  };
+}
 
 /** Sends a new comment. It appears on the site after approval in the Google Sheet. */
 export const buildComment = (name: string, comment: string, locale: Locale) => ({
@@ -49,8 +77,9 @@ export async function sendForm(url: string, payload: { type: string }): Promise<
       body: JSON.stringify(payload),
       redirect: 'follow',
     });
-    const result: { ok?: boolean } | null = await response.json();
-    return result?.ok ? 'ok' : 'rejected';
+    const result: { ok?: boolean; error?: string } | null = await response.json();
+    if (result?.ok) return 'ok';
+    return result?.error === 'duplicate' ? 'duplicate' : 'rejected';
   } catch {
     return navigator.onLine === false ? 'offline' : 'unavailable';
   }
