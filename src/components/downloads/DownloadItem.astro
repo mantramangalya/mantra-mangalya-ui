@@ -44,7 +44,7 @@ const width = layout === 'grid' ? 280 : 132;
     <a
       class="get"
       href={file.href}
-      download={item.file ? file.name : undefined}
+      download={file.name}
       aria-label={`${t.downloads.download}: ${title} (${facts})`}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">

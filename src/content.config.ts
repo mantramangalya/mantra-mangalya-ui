@@ -54,7 +54,7 @@ const downloads = defineCollection({
         z
           .object({
             file: text.optional(),
-            url: z.url().optional(),
+            url: text.optional(),
             size: text.optional(),
             preview: text.optional(),
             title: bilingual,
