@@ -1,0 +1,313 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import bookCover from '@/assets/images/about/mantra-mangalya-book.webp';
+import kuvempu from '@/assets/images/about/kuvempu.webp';
+import invitation from '@/assets/images/about/tejaswi-rajeshwari-maduve-invitation.webp';
+import weddingPhoto from '@/assets/images/about/tejaswi-rajeshwari-maduve.webp';
+import Photo from '@/components/ui/Photo.astro';
+import PhotoViewer from '@/components/ui/PhotoViewer.astro';
+import { getDictionary, localePath, type Locale } from '@/i18n';
+import Section from './Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const entry = await getEntry('about', locale);
+if (!entry) throw new Error(`src/content/about/${locale}.yaml is missing`);
+const about = entry.data;
+const quotes = await getCollection('quotes');
+const contact = localePath('/contact/', locale);
+
+// These ids are used in links from other pages (for example /about/#first). Keep them unchanged.
+const sections = [
+  { id: 'ideals', title: about.ideals.title },
+  { id: 'quote', title: about.quote.title },
+  { id: 'origin', title: about.origin.title },
+  { id: 'first', title: about.firstWedding.title },
+  { id: 'quotes', title: about.quotes.title },
+];
+---
+
+<section class="hero wrap" id="intro">
+  <div>
+    <h1>{about.intro.title}</h1>
+    <div class="prose lead">
+      {about.intro.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+    </div>
+    <a class="button" href={contact}>
+      {t.query.title}
+    </a>
+  </div>
+  <Photo
+    src={weddingPhoto}
+    alt={about.firstWedding.photoCaption}
+    caption={about.firstWedding.photoCaption}
+    downloadName="tejaswi-rajeshwari-maduve"
+    width={560}
+    sizes="(min-width: 64rem) 34rem, 92vw"
+    priority
+  />
+</section>
+
+<nav class="contents wrap" aria-labelledby="contents-title">
+  <h2 id="contents-title">{t.common.onThisPage}</h2>
+  <ul>
+    {sections.map((section) => (
+      <li>
+        <a href={`#${section.id}`}>{section.title}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<Section id="ideals" title={about.ideals.title}>
+  <div class="book" slot="aside">
+    <Photo
+      src={bookCover}
+      alt={about.ideals.imageAlt}
+      downloadName="mantra-mangalya-book"
+      width={240}
+      sizes="15rem"
+    />
+  </div>
+  <dl class="ideals">
+    {about.ideals.items.map((item) => (
+      <div>
+        <dt>{item.name}</dt>
+        <dd>{item.text}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>
+
+<section class="words" id="quote">
+  <div class="wrap">
+    <Image
+      src={kuvempu}
+      alt={about.quote.imageAlt}
+      width={400}
+      widths={[320, 480]}
+      sizes="(min-width: 64rem) 25rem, 92vw"
+      quality={75}
+    />
+    <div class="words-text">
+      <h2>{about.quote.title}</h2>
+      <p>{about.quote.intro}</p>
+      <blockquote>{about.quote.text}</blockquote>
+    </div>
+  </div>
+</section>
+
+<Section id="origin" title={about.origin.title}>
+  <div class="prose">
+    {about.origin.paragraphs.map((p) => (
+      <p>{p}</p>
+    ))}
+  </div>
+</Section>
+
+<Section id="first" title={about.firstWedding.title}>
+  <Photo
+    slot="aside"
+    src={invitation}
+    alt={about.firstWedding.invitationCaption}
+    caption={about.firstWedding.invitationCaption}
+    downloadName="tejaswi-rajeshwari-maduve-invitation"
+    width={400}
+    sizes="(min-width: 64rem) 24rem, 92vw"
+  />
+  <div class="prose">
+    {about.firstWedding.paragraphs.map((p) => (
+      <p>{p}</p>
+    ))}
+  </div>
+</Section>
+
+<section class="sayings" id="quotes">
+  <div class="wrap">
+    <h2>{about.quotes.title}</h2>
+    <ul>
+      {quotes.map(({ data }) => (
+        <li>
+          <figure>
+            <blockquote>{data.text[locale]}</blockquote>
+            <figcaption>{data.author[locale]}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="ask wrap">
+  <h2>{t.about.ctaTitle}</h2>
+  <p>{t.about.ctaText}</p>
+  <div class="actions">
+    <a class="button" href={contact}>
+      {t.query.title}
+    </a>
+    <a class="button button-quiet" href={`${contact}#callback`}>
+      {t.callback.title}
+    </a>
+  </div>
+</section>
+
+<PhotoViewer locale={locale} />
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) 3rem;
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+  }
+
+  .hero .button {
+    margin-top: 1.75rem;
+  }
+
+  .book {
+    max-width: 15rem;
+  }
+
+  .contents h2 {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .contents ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+  }
+
+  .contents a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+
+  .ideals > div {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .ideals > div:first-child {
+    padding-top: 0;
+    border: 0;
+  }
+
+  dt {
+    color: var(--maroon);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .words {
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  .words .wrap {
+    display: grid;
+    gap: 2rem clamp(2rem, 6vw, 5rem);
+  }
+
+  .words img {
+    width: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .words-text {
+    max-width: 44rem;
+    padding-bottom: var(--section);
+  }
+
+  .words h2 {
+    color: var(--marigold);
+  }
+
+  .words p {
+    margin-block: 0.75rem 1.5rem;
+    color: #f6dfe0;
+  }
+
+  .words blockquote {
+    font-weight: 500;
+    font-size: var(--step-1);
+    line-height: 1.8;
+  }
+
+  .sayings {
+    padding-block: var(--section);
+    background: var(--petal);
+  }
+
+  .sayings ul {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+    margin-top: 2rem;
+  }
+
+  .sayings blockquote {
+    font-weight: 500;
+    font-size: var(--step-1);
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  .sayings figcaption {
+    margin-top: 0.5rem;
+    color: var(--maroon);
+    font-weight: 600;
+  }
+
+  .ask {
+    padding-block: var(--section);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .sayings ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .words .wrap {
+      grid-template-columns: 25rem 1fr;
+      align-items: end;
+    }
+
+    .words img {
+      max-height: none;
+      height: 100%;
+    }
+
+    .words-text {
+      padding-top: var(--section);
+    }
+  }
+</style>

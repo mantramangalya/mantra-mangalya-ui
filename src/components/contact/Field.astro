@@ -1,0 +1,108 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { ValidatorName } from '@/lib/validation';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  rule: ValidatorName;
+  type?: 'text' | 'tel' | 'email' | 'select' | 'textarea';
+  hint?: string;
+  options?: { value: string; label: string }[];
+  autocomplete?: HTMLAttributes<'input'>['autocomplete'];
+  maxlength?: number;
+  rows?: number;
+  required?: boolean;
+}
+
+const {
+  id,
+  name,
+  label,
+  rule,
+  type = 'text',
+  hint,
+  options = [],
+  autocomplete,
+  maxlength,
+  rows,
+  required = true,
+} = Astro.props;
+
+const shared = {
+  id,
+  name,
+  required,
+  'data-rule': rule,
+  'aria-describedby': hint ? `${id}-hint ${id}-error` : `${id}-error`,
+};
+---
+
+<div class="field">
+  <label for={id}>
+    {label}
+    {required && <span aria-hidden="true"> *</span>}
+  </label>
+  {hint && (
+    <p class="hint" id={`${id}-hint`}>
+      {hint}
+    </p>
+  )}
+  {type === 'select' ? (
+    <select {...shared}>
+      {options.map((option) => (
+        <option value={option.value}>{option.label}</option>
+      ))}
+    </select>
+  ) : type === 'textarea' ? (
+    <textarea {...shared} rows={rows} maxlength={maxlength} />
+  ) : (
+    <input {...shared} type={type} autocomplete={autocomplete} maxlength={maxlength} />
+  )}
+  <p class="error" id={`${id}-error`} aria-live="polite"></p>
+</div>
+
+<style>
+  label {
+    font-weight: 600;
+  }
+
+  label span {
+    color: var(--error);
+  }
+
+  .hint {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3.1rem;
+    margin-top: 0.3rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #8a7b75;
+    border-radius: 4px;
+    background: var(--paper);
+    line-height: 1.6;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [aria-invalid='true'] {
+    border: 2px solid var(--error);
+  }
+
+  .error {
+    color: var(--error);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+</style>

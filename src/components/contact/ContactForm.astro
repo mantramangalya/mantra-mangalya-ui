@@ -1,0 +1,87 @@
+---
+/** Shared form shell: privacy note, spam trap, button and result message. Fields go in the slot. */
+import { site } from '@/config/site';
+import { getDictionary, type Locale } from '@/i18n';
+import type { FormKind } from '@/lib/api';
+
+interface Props {
+  kind: FormKind;
+  locale: Locale;
+}
+
+const { kind, locale } = Astro.props;
+const t = getDictionary(locale);
+const messages = {
+  ...t.errors,
+  success: t[kind].success,
+  failure: t[kind].failure,
+  sending: t.form.sending,
+};
+---
+
+<form
+  action={site.apiUrl}
+  method="post"
+  novalidate
+  data-kind={kind}
+  data-locale={locale}
+  data-messages={JSON.stringify(messages)}
+>
+  <p class="note">{t.form.required}</p>
+  <slot />
+  <div class="trap" aria-hidden="true">
+    <label>
+      Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <p class="note">{t.form.consent}</p>
+  <button class="button" type="submit" disabled>
+    {t[kind].submit}
+  </button>
+  <p class="status" data-status role="status" tabindex="-1"></p>
+  <noscript>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </noscript>
+</form>
+
+<script>
+  import '@/scripts/forms';
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .note {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .button {
+    justify-self: start;
+    min-width: 12rem;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .status {
+    padding: 0.8rem 1rem;
+    border-left: 5px solid var(--leaf);
+    background: #eaf4ec;
+  }
+
+  .status[data-state='failure'] {
+    border-color: var(--error);
+    background: #fdeceb;
+  }
+</style>

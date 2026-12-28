@@ -1,0 +1,65 @@
+---
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  url: string;
+  title: string;
+}
+
+const { locale, url, title } = Astro.props;
+const t = getDictionary(locale);
+const u = encodeURIComponent(url);
+const both = encodeURIComponent(`${title} ${url}`);
+const links = [
+  { name: 'WhatsApp', href: `https://wa.me/?text=${both}` },
+  { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { name: 'X', href: `https://twitter.com/intent/tweet?text=${both}` },
+  { name: 'Threads', href: `https://www.threads.net/intent/post?text=${both}` },
+];
+---
+
+<aside class="wrap" aria-label={t.share.title}>
+  <span>{t.share.title}</span>
+  {links.map((link) => (
+    <a href={link.href} target="_blank" rel="noopener">
+      {link.name}
+    </a>
+  ))}
+  <button type="button" data-copy={url} data-copied={t.share.copied} hidden>
+    {t.share.copy}
+  </button>
+</aside>
+
+<script>
+  import '@/scripts/copy-link';
+</script>
+
+<style>
+  aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.5rem;
+    font-size: 1rem;
+  }
+
+  span {
+    color: var(--ink-soft);
+  }
+
+  a,
+  button {
+    padding: 0.35rem 0;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: var(--maroon);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+</style>

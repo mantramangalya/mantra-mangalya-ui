@@ -1,0 +1,103 @@
+---
+import { site } from '@/config/site';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<footer>
+  <div class="wrap">
+    <p class="quote">{t.footer.quote}</p>
+    <div class="columns">
+      <div>
+        <h2>{t.footer.contact}</h2>
+        <ul>
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <a href={site.instagram.url} rel="noopener">
+              {t.contact.instagram}
+            </a>
+          </li>
+          <li>
+            <a href={site.facebook.url} rel="noopener">
+              {t.contact.facebook}
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t.footer.blogs}</h2>
+        <ul>
+          <li>
+            <a href={site.blogs.kuvempu} rel="noopener">
+              {t.footer.kuvempuBlog}
+            </a>
+          </li>
+          <li>
+            <a href={site.blogs.tejaswi} rel="noopener">
+              {t.footer.tejaswiBlog}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">
+      {`© ${new Date().getFullYear()} ${t.site.name}. ${t.footer.rights}`}
+      <br />
+      {t.footer.credit}{' '}
+      <a href={site.credit.url} rel="noopener">
+        {site.credit.handle}
+      </a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+    background: var(--leaf);
+    color: #e6efe8;
+  }
+
+  .quote {
+    max-width: 44rem;
+    color: #fff;
+    font-weight: 500;
+    font-size: var(--step-1);
+  }
+
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem clamp(3rem, 10vw, 8rem);
+    margin-block: 2.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.4rem;
+    color: var(--marigold);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .small {
+    font-size: 0.95rem;
+  }
+</style>

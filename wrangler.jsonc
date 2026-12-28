@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The name becomes the test address: https://mantra-mangalya-ui.<your-subdomain>.workers.dev
+  "name": "mantra-mangalya-ui",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

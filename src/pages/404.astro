@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/anek-kannada/index.css';
+import '@/styles/global.css';
+import { getDictionary, localePath, locales } from '@/i18n';
+---
+
+<!doctype html>
+<html lang="kn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>404 | {getDictionary('kn').site.name}</title>
+  </head>
+  <body>
+    <main class="wrap">
+      {locales.map((locale) => {
+        const t = getDictionary(locale).notFound;
+        return (
+          <section lang={locale}>
+            <h1>{t.title}</h1>
+            <a href={localePath('/about/', locale)}>{t.link}</a>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    gap: 3rem;
+    padding-block: var(--section);
+  }
+
+  h1 {
+    font-size: var(--step-2);
+  }
+</style>

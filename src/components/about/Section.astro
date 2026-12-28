@@ -1,0 +1,39 @@
+---
+/** Section with its heading (and optional photo in the "aside" slot) beside the text on wide screens. */
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="wrap" id={id}>
+  <div class="side">
+    <h2>{title}</h2>
+    <slot name="aside" />
+  </div>
+  <div class="body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 6vw, 5rem);
+    padding-block: var(--section);
+  }
+
+  .side {
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      grid-template-columns: 25rem 1fr;
+    }
+  }
+</style>

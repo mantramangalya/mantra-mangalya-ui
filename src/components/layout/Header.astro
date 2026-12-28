@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/brand/logo.png';
+import { navigation, type PageId } from '@/config/navigation';
+import { site } from '@/config/site';
+import { getDictionary, localePath, otherLocale, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  page: PageId;
+  path: string;
+}
+
+const { locale, page, path } = Astro.props;
+const t = getDictionary(locale);
+const other = otherLocale(locale);
+const links = navigation.map((item) => ({
+  id: item.id,
+  label: t.nav[item.id],
+  href: item.rebuilt ? localePath(item.path, locale) : site.currentSiteUrl + item.path,
+}));
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href={links[0].href}>
+      <Image src={logo} alt="" width={64} densities={[1, 2]} loading="eager" />
+      <span>{t.site.name}</span>
+    </a>
+    <nav id="site-menu" popover aria-label={t.common.menu}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={link.id === page ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="language" href={localePath(path, other)} hreflang={other} lang={other}>
+      {other === 'kn' ? 'ಕನ್ನಡ' : 'English'}
+    </a>
+    <button class="menu-button" type="button" popovertarget="site-menu">
+      {t.common.menu}
+    </button>
+  </div>
+  <div class="torana" aria-hidden="true"></div>
+</header>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    min-height: 5rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-right: auto;
+    color: var(--maroon);
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .brand img {
+    flex: none;
+  }
+
+  nav a,
+  .language {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  .language:hover {
+    color: var(--maroon);
+    text-decoration: underline;
+  }
+
+  nav a[aria-current] {
+    color: var(--maroon);
+    font-weight: 700;
+  }
+
+  .language,
+  .menu-button {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--maroon);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--maroon);
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .menu-button {
+    background: var(--maroon);
+    color: #fff;
+    font-size: 1.0625rem;
+    cursor: pointer;
+  }
+
+  /* The mango leaf torana from the 1966 wedding stage. */
+  .torana {
+    height: 54px;
+    background: url('@/assets/images/brand/torana.svg') repeat-x center top;
+    border-top: 3px solid var(--maroon);
+  }
+
+  @media (max-width: 63.99rem) {
+    .bar {
+      gap: 0.6rem;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+    }
+
+    .brand img {
+      width: 48px;
+    }
+
+    nav {
+      inset: 0 0 auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 1rem var(--gutter) 1.5rem;
+      border: 0;
+      border-bottom: 4px solid var(--maroon);
+      background: var(--paper);
+    }
+
+    nav::backdrop {
+      background: rgb(36 26 24 / 0.55);
+    }
+
+    nav a {
+      display: block;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.2rem;
+    }
+
+    nav li:last-child a {
+      border: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    nav[popover] {
+      display: block;
+      position: static;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      overflow: visible;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .menu-button {
+      display: none;
+    }
+  }
+</style>

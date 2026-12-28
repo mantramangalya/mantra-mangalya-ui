@@ -1,0 +1,48 @@
+# Content guide
+
+You can make all of these changes on github.com: open the file, select the pencil icon, edit and commit. Once Cloudflare is connected, the site updates by itself. If something is wrong in the file, the build stops and the live site stays as it was.
+
+## Change text on the About page
+
+Open `src/content/about/kn.yaml` (Kannada) or `en.yaml` (English) and change the words only. Keep the names before each colon and the spaces at the start of each line.
+
+To add a paragraph, copy an existing one, including its `- >-` line:
+
+```yaml
+paragraphs:
+  - >-
+    First paragraph.
+  - >-
+    New paragraph.
+```
+
+## Add a quote
+
+In `src/content/quotes/quotes.yaml`, copy a whole block and give it a new `id`:
+
+```yaml
+- id: quote-7
+  author:
+    kn: ಕುವೆಂಪು
+    en: Kuvempu
+  text:
+    kn: |-
+      ಮೊದಲ ಸಾಲು
+      ಎರಡನೇ ಸಾಲು
+    en: |-
+      First line
+      Second line
+```
+
+## Replace a photo
+
+Upload the new photo to `src/assets/images/about/` with the **same file name** as the old one. Sizes for phones and computers are made during the build, and location data is left out of the published copies. The original stays in the repository, so remove location data first if the repository is public.
+
+## Change a label, button or message
+
+Edit `src/i18n/kn.json` and `src/i18n/en.json`. Both files need the same entries.
+
+## Change an email address, link or form topic
+
+- Links and email: `src/config/site.ts`
+- Form topics: `src/config/topics.ts`. Change only the `kn` and `en` labels; `value` is what the Google Sheet stores.
