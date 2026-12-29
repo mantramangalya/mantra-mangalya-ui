@@ -64,6 +64,8 @@ function setup(root: HTMLElement) {
       const icon = element.querySelector('.photo svg')!;
       const image = new Image();
       image.alt = '';
+      // Google Drive refuses some pictures when it is told which website asks.
+      image.referrerPolicy = 'no-referrer';
       // The icon stays when the photo is missing.
       image.addEventListener('load', () => icon.replaceWith(image));
       image.src = address;
