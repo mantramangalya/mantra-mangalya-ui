@@ -74,8 +74,7 @@
         "We will call you on {phone}. If this number is wrong, please send a new request."
       ]
     },
-    "failure": "Sorry, we could not send your request. Please try again later.",
-    "hide": "Hide this button"
+    "failure": "Sorry, we could not send your request. Please try again later."
   },
   "errors": {
     "nameRequired": "Name is required.",
@@ -250,5 +249,99 @@
     "success": "Thank you! You have joined the Mantra Mangalya community.",
     "failure": "Sorry, we could not send your details. Please try again after some time.",
     "duplicate": "Details for this mobile number already exist. To change them, please tell us through the Contact page."
+  },
+  "assistant": {
+    "title": "Wedding assistant",
+    "loading": "Opening…",
+    "loadError": "This could not be opened right now. Check your internet connection and try again.",
+    "tryAgain": "Try again",
+    "minimise": "Minimise",
+    "restore": "Maximise",
+    "maximise": "Full size",
+    "smaller": "Normal size",
+    "greeting": "Namaskara! How can I help with your Mantra Mangalya wedding?",
+    "privacy": "Answers come from this website. What you type here reaches us only if you choose to send it.",
+    "menu": {
+      "plan": "Plan my wedding",
+      "saved": "See my plan",
+      "venue": "Find a venue",
+      "code": "Marriage code",
+      "files": "Invitations and photos",
+      "faq": "Common questions",
+      "team": "Talk to our team",
+      "main": "Main menu"
+    },
+    "input": "Type your question",
+    "send": "Ask",
+    "next": "Next",
+    "back": "Back",
+    "progress": "Question {n} of 5",
+    "undecided": "Not decided yet",
+    "dateLabel": "Wedding date",
+    "dateError": "Choose a date from today up to 3 years from now.",
+    "districtLabel": "District",
+    "districtError": "Select a district.",
+    "questions": {
+      "date": "When is the wedding?",
+      "district": "In which district?",
+      "guests": "About how many guests?",
+      "venue": "Is the venue decided?",
+      "reader": "Do you have someone to read the marriage code?"
+    },
+    "choices": {
+      "guests": {
+        "few": "Up to 50",
+        "some": "50 to 200",
+        "many": "More than 200"
+      },
+      "venue": {
+        "yes": "Yes",
+        "no": "No",
+        "home": "At home"
+      },
+      "reader": {
+        "yes": "Yes",
+        "no": "No",
+        "help": "Need help"
+      }
+    },
+    "planTitle": "Your wedding plan",
+    "planSaved": "This plan is saved only on this device. Tick each step when it is done.",
+    "now": "Do this now",
+    "by": "by {date}",
+    "summary": {
+      "date": "Date",
+      "district": "District",
+      "guests": "Guests",
+      "venue": "Venue decided",
+      "reader": "Marriage code reader"
+    },
+    "whatsapp": "Share on WhatsApp",
+    "print": "Print",
+    "sendTeam": "Send to our team",
+    "restart": "Start again",
+    "restartConfirm": "This deletes your current plan and its ticks. Start again?",
+    "restartYes": "Yes, start again",
+    "restartNo": "No, keep my plan",
+    "venuesIn": "Venues in {district}",
+    "guestsIn": "Guests who can conduct the wedding",
+    "noVenue": "We do not have a venue listed in {district} yet. Your home or a small hall is enough. Ask us if you need help.",
+    "moreGuests": "{n} more guests",
+    "allVenues": "All venues and guests",
+    "venueError": "The list could not be opened right now. Please try again after some time.",
+    "codeText": "Read the marriage code here, or download it to print.",
+    "codeRead": "Read the code",
+    "codePdf": "Download PDF",
+    "codeWord": "Download Word",
+    "filesText": "What do you need?",
+    "faqText": "Choose a topic, or type your question below.",
+    "faqGroup": "Choose a question.",
+    "otherTopics": "Other topics",
+    "related": "You can also ask:",
+    "teamText": "We usually reply within 2 to 3 hours.",
+    "noAnswer": "Sorry, I do not have an answer to this. Ask our team; we usually reply within 2 to 3 hours.",
+    "sendIntro": "Your plan and these details will reach our team.",
+    "sendMessage": "What help do you need?",
+    "sendSuccess": "Thank you! We have received your plan. We usually reply within 2 to 3 hours."
   }
 }

@@ -1,4 +1,5 @@
 # Common questions, grouped by topic. To add one, copy a block under "items" and change the text.
+# "keywords" (optional) are other words people may type in the wedding assistant for the same question.
 
 - id: basics
   title:
@@ -8,6 +9,7 @@
     - question:
         kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಎಂದರೇನು?
         en: What is Mantra Mangalya?
+      keywords: meaning about definition kuvempu introduction ಅರ್ಥ ಪರಿಚಯ arta enu
       answer:
         kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಕುವೆಂಪು ಅವರ ಪರಿಕಲ್ಪನೆಯ ಸರಳ ವಿವಾಹ ಪದ್ಧತಿ. ಜಾತಿ, ಧರ್ಮ, ಭಾಷೆಗಳನ್ನು ಮೀರಿದ ಈ ಪದ್ಧತಿಯಲ್ಲಿ ವರದಕ್ಷಿಣೆ, ಗೊಡ್ಡು ಸಂಪ್ರದಾಯ ಮತ್ತು ಆಡಂಬರಗಳಿಲ್ಲ; ವಧೂವರರು ಕನ್ನಡದ ಪ್ರತಿಜ್ಞೆಯನ್ನು ಸ್ವೀಕರಿಸಿ ಸರಳವಾಗಿ ವಿವಾಹವಾಗುತ್ತಾರೆ.
         en: 'Mantra Mangalya is the simple wedding tradition conceived by Kuvempu. It goes beyond caste, religion and language: there is no dowry, no hollow ritual and no show. The couple take a vow in Kannada and marry simply.'
@@ -18,12 +20,14 @@
     - question:
         kn: ಯಾರು ಮಂತ್ರ ಮಾಂಗಲ್ಯ ವಿವಾಹವಾಗಬಹುದು?
         en: Who can have a Mantra Mangalya wedding?
+      keywords: eligible caste religion intercaste inter couples marry interfaith love ಜಾತಿ ಧರ್ಮ ಅಂತರ್ಜಾತಿ ಪ್ರೇಮ jati
       answer:
         kn: ಇದು ಜಾತಿ, ಧರ್ಮ, ಭಾಷೆಗಳನ್ನು ಮೀರಿದ ವಿಶ್ವಮಾನವ ವಿವಾಹ ಪದ್ಧತಿ. ತೇಜಸ್ವಿಯವರ ಮಕ್ಕಳ ಅಂತರ್ಜಾತೀಯ ಮದುವೆಯೂ ಈ ರೀತಿಯಲ್ಲೇ ನಡೆದಿದೆ. ಸರಳ ಮದುವೆಯ ಆಶಯವನ್ನು ಒಪ್ಪುವ ಯಾರಾದರೂ ಇದನ್ನು ಆರಿಸಿಕೊಳ್ಳಬಹುದು.
         en: It is a universal wedding tradition beyond caste, religion and language. The inter-caste weddings of Tejaswi's children were held this way too. Anyone who shares the ideal of a simple wedding can choose it.
     - question:
         kn: ಮದುವೆಯನ್ನು ಯಾರು ನಡೆಸಿಕೊಡಬೇಕು? ಪುರೋಹಿತರು ಬೇಕೇ?
         en: Who conducts the wedding? Is a priest needed?
+      keywords: priest purohit pandit conduct officiant reader ಪುರೋಹಿತ ಪೂಜಾರಿ ನಡೆಸುವವರು purohitaru
       answer:
         kn: ಪುರೋಹಿತರ ಅಗತ್ಯವಿಲ್ಲ. ವಿವಾಹ ಸಂಹಿತೆಯನ್ನು ಓದಿ ಅರ್ಥ ವಿವರಿಸಬಲ್ಲ ಅತಿಥಿ ಅಥವಾ ಮನೆಯ ಹಿರಿಯರು (ಅಜ್ಜ, ಅಜ್ಜಿ, ತಂದೆ, ತಾಯಿ ಅಥವಾ ಯಾವುದೇ ಹಿರಿಯರು) ಮದುವೆ ನಡೆಸಿಕೊಡಬಹುದು. ಸೂಕ್ತ ವ್ಯಕ್ತಿ ಸಿಗದಿದ್ದರೆ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.
         en: No priest is needed. A guest who can read and explain the Marriage Code, or an elder of the family (grandparent, parent or any elder), can conduct the wedding. If you cannot find someone suitable, contact us.
@@ -34,12 +38,14 @@
     - question:
         kn: ಮುಹೂರ್ತ, ರಾಹುಕಾಲ ನೋಡಬೇಕೇ?
         en: Do we need to check muhurta or rahukala?
+      keywords: muhurta muhurtha rahukala astrology horoscope jataka auspicious date time ಮುಹೂರ್ತ ಜಾತಕ ಜ್ಯೋತಿಷ್ಯ ದಿನಾಂಕ ಸಮಯ
       answer:
         kn: ಇಲ್ಲ. ಜ್ಯೋತಿಷ್ಯ, ಮುಹೂರ್ತ, ರಾಹುಕಾಲದಂತಹ ಮೂಢನಂಬಿಕೆಗಳನ್ನು ಬದಿಗೊತ್ತಿ ವಿವೇಚನೆಯಿಂದ ಬದುಕುವುದು ಇದರ ಆಶಯ. ನಿಮಗೂ ಅತಿಥಿಗಳಿಗೂ ಅನುಕೂಲವಾದ ದಿನ, ಸಮಯ ಆರಿಸಿ.
         en: No. The ideal is to set aside superstitions such as astrology, muhurta and rahukala and live with reason. Pick a day and time convenient for you and your guests.
     - question:
         kn: ವರದಕ್ಷಿಣೆ ಇರುತ್ತದೆಯೇ?
         en: Is there any dowry?
+      keywords: dowry bride-price ವರದಕ್ಷಿಣೆ varadakshine
       answer:
         kn: ಇಲ್ಲ. ವರದಕ್ಷಿಣೆ ಮತ್ತು ವಧುದಕ್ಷಿಣೆಯಂತಹ ಪಿಡುಗುಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ನಿಷೇಧಿಸಲಾಗಿದೆ.
         en: No. Evils such as dowry and bride-price are completely rejected.
@@ -51,6 +57,7 @@
     - question:
         kn: ಮದುವೆಯ ಹಂತಗಳು (ವಿಧಾನ) ಏನು?
         en: What are the steps of the wedding?
+      keywords: steps procedure process ritual rituals order oath garland mangalya tali ವಿಧಾನ ಹಂತ ಕ್ರಮ ತಾಳಿ ಹಾರ vidhana
       answer:
         kn: ವೇದಿಕೆ ಮತ್ತು ಸರಳ ಅಲಂಕಾರ, ಮಹನೀಯರ ಭಾವಚಿತ್ರಗಳು, ವಿವಾಹ ಸಂಹಿತೆ ವಾಚನ, ಪ್ರತಿಜ್ಞೆ, ಹಾರ ಬದಲಾವಣೆ, ಮಾಂಗಲ್ಯ ಧಾರಣೆ, ಊಟ ಮತ್ತು ಛಾಯಾಚಿತ್ರ — ಇದು ಸರಳ ಕ್ರಮ. ಪೂರ್ಣ ವಿವರಗಳು “ಮದುವೆಯ ಹಂತಗಳು” ಪುಟದಲ್ಲಿವೆ.
         en: Stage with simple decoration, portraits of great personalities, reading of the Marriage Code, the oath, exchange of garlands, tying the mangalya, food and photographs. The full flow is on the “Wedding steps” page.
@@ -61,6 +68,7 @@
     - question:
         kn: ಮದುವೆಗೆ ಯಾವ ಸ್ಥಳ ಆರಿಸಬಹುದು?
         en: What venue can I choose?
+      keywords: venue hall place location rent convention chatra choultry ಸ್ಥಳ ಸಭಾಂಗಣ ಛತ್ರ ಮಂಟಪ ಬಾಡಿಗೆ ಕಲ್ಯಾಣ sthala mantapa
       answer:
         kn: ಕಡಿಮೆ ಬಾಡಿಗೆಯ ಯಾವುದೇ ಸ್ಥಳ ಸಾಕು — ಮರದ ಕೆಳಗೆ, ಕುಪ್ಪಳ್ಳಿ ಕವಿಮನೆ, ಸಣ್ಣ ಸಭಾಂಗಣ ಅಥವಾ ನಿಮ್ಮ ಮನೆ. ಜಿಲ್ಲೆವಾರು ಕಡಿಮೆ ಖರ್ಚಿನ ಸ್ಥಳಗಳ ಪಟ್ಟಿ “ಸ್ಥಳ ಮತ್ತು ಅತಿಥಿಗಳು” ಪುಟದಲ್ಲಿದೆ.
         en: Any low-rent place will do — under a tree, Kuppali Kavimane, a small hall or your home. A district-wise list of low-cost venues is on the “Venues and guests” page.
@@ -71,6 +79,7 @@
     - question:
         kn: ಎಷ್ಟು ಅತಿಥಿಗಳನ್ನು ಆಹ್ವಾನಿಸಬಹುದು?
         en: How many guests can we invite?
+      keywords: guests invite people count number limit ಅತಿಥಿ ಅತಿಥಿಗಳು ಜನ ಸಂಖ್ಯೆ athithi jana
       answer:
         kn: ಸುಮಾರು 200 ಒಳಗೆ ಇದ್ದರೆ ಉತ್ತಮ. ಹೆಚ್ಚಿದ್ದರೂ ಅಡ್ಡಿಯಿಲ್ಲ, ಆದರೆ ಅಲಂಕಾರ ಮತ್ತು ಇತರ ಖರ್ಚುಗಳನ್ನು ಕನಿಷ್ಠವಾಗಿಡಿ. ಮೊದಲ ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಮದುವೆಯಲ್ಲಿ ಕೇವಲ 30–40 ಮಂದಿ ಇದ್ದರು.
         en: Ideally within about 200. More is fine as long as decoration and other expenses stay minimal. The first Mantra Mangalya wedding had only 30–40 guests.
@@ -81,12 +90,14 @@
     - question:
         kn: ಊಟದ ವ್ಯವಸ್ಥೆ ಹೇಗಿರಬೇಕು?
         en: How should the food be arranged?
+      keywords: food lunch meal menu catering cook ಊಟ ಅಡುಗೆ ಭೋಜನ oota
       answer:
         kn: ಬಂದವರಿಗೆಲ್ಲ ಒಳ್ಳೆಯ, ಸರಳ ಊಟ ನೀಡಿ. ಮೆನು ನಿಮ್ಮ ಆಯ್ಕೆ; ಆಶಯ ಸರಳತೆ. ಮೊದಲ ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಮದುವೆಯಲ್ಲಿ ಮಾಂಸಾಹಾರ ಊಟ ನೀಡಲಾಗಿತ್ತು.
         en: Serve nice, simple food to everyone who came. The menu is your choice; the ideal is simplicity. A non-vegetarian meal was served at the first Mantra Mangalya wedding.
     - question:
         kn: ವೇದಿಕೆಯಲ್ಲಿ ಯಾವ ಭಾವಚಿತ್ರಗಳನ್ನು ಇಡಬಹುದು?
         en: Which portraits can be kept on the stage?
+      keywords: portraits stage photos decoration basavanna buddha ambedkar ಭಾವಚಿತ್ರ ವೇದಿಕೆ ಅಲಂಕಾರ
       answer:
         kn: ಕುವೆಂಪು, ಬಸವಣ್ಣ, ಕೆ.ಪಿ.ಪೂರ್ಣಚಂದ್ರ ತೇಜಸ್ವಿ, ಅಂಬೇಡ್ಕರ್, ಬುದ್ಧ ಮೊದಲಾದ ಮಹನೀಯರ ಭಾವಚಿತ್ರಗಳನ್ನು ಇಡಬಹುದು. HD ಚಿತ್ರಗಳು ಡೌನ್‌ಲೋಡ್‌ಗಳ ಪುಟದಲ್ಲಿವೆ.
         en: Portraits of great personalities such as Kuvempu, Basavanna, K.P.Poornachandra Tejaswi, Ambedkar and Buddha. HD photos are on the Downloads page.
@@ -102,6 +113,7 @@
     - question:
         kn: ವಿವಾಹ ಸಂಹಿತೆಯ ಪಠ್ಯ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ?
         en: Where can I find the text of the Marriage Code?
+      keywords: code text mantra pledges vows read samhite ಸಂಹಿತೆ ಪ್ರತಿಜ್ಞೆ ಪಠ್ಯ
       answer:
         kn: “ವಿವಾಹ ಸಂಹಿತೆ” ಪುಟದಲ್ಲಿ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಪೂರ್ಣ ಪಠ್ಯವಿದೆ.
         en: The full text, in Kannada and English, is on the “Marriage code” page.
@@ -112,6 +124,7 @@
     - question:
         kn: ವಿವಾಹ ಸಂಹಿತೆಯನ್ನು Word ಅಥವಾ PDF ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದೇ?
         en: Can I download the Marriage Code as Word or PDF?
+      keywords: pdf word docx download print code ಮುದ್ರಿಸಿ ಡೌನ್‌ಲೋಡ್
       answer:
         kn: ಹೌದು. “ವಿವಾಹ ಸಂಹಿತೆ” ಪುಟದಲ್ಲಿ Word ಮತ್ತು PDF ಗುಂಡಿಗಳಿವೆ. ಮುದ್ರಿಸಲು ಸಿದ್ಧವಾದ ಮಾದರಿಗಳು ಡೌನ್‌ಲೋಡ್‌ಗಳ ಪುಟದಲ್ಲಿವೆ.
         en: Yes. The “Marriage code” page has Word and PDF buttons. Ready-to-print templates are on the Downloads page.
@@ -125,6 +138,7 @@
     - question:
         kn: ವಿವಾಹ ಸಂಹಿತೆಗೆ ಯಾರು ಸಹಿ ಮಾಡುತ್ತಾರೆ?
         en: Who signs the Marriage Code?
+      keywords: sign signature witness witnesses ಸಹಿ ಸಾಕ್ಷಿ sakshi
       answer:
         kn: ವಧು ಮತ್ತು ವರ ಸಹಿ ಮಾಡುತ್ತಾರೆ; ಜೊತೆಗೆ ಸಾಕ್ಷಿಗಳ ಸಹಿಗೆ ಸ್ಥಳವಿದೆ. ಸಹಿ ಮಾಡಿದ ಪ್ರತಿಯನ್ನು ನೆನಪಿಗಾಗಿ ಕಾಯ್ದಿಡಬಹುದು.
         en: The bride and groom sign it, and there is space for the witnesses to sign too. You can keep the signed copy as a memento.
@@ -135,6 +149,7 @@
     - question:
         kn: ಮಂತ್ರಗಳು ಯಾವ ಭಾಷೆಯಲ್ಲಿರುತ್ತವೆ?
         en: In which language are the mantras?
+      keywords: language english kannada hindi ಭಾಷೆ ಕನ್ನಡ ಇಂಗ್ಲಿಷ್ bhashe
       answer:
         kn: ಕನ್ನಡದಲ್ಲಿ, ಎಲ್ಲರಿಗೂ ಅರ್ಥವಾಗುವ ಪ್ರತಿಜ್ಞೆ ಮತ್ತು ಮಂತ್ರಗಳು. ಕನ್ನಡ ಬಾರದವರಿಗಾಗಿ ಇಂಗ್ಲಿಷ್ ಪಠ್ಯವೂ ಲಭ್ಯವಿದೆ.
         en: The vows and mantras are in Kannada, understandable to everyone. An English text is also available for those who do not know Kannada.
@@ -150,6 +165,7 @@
     - question:
         kn: ಆಮಂತ್ರಣ ಪತ್ರಿಕೆ ಮಾದರಿಗಳು ಎಲ್ಲಿ ಸಿಗುತ್ತವೆ?
         en: Where can I find sample invitations?
+      keywords: invitation card lagna patrike ಆಮಂತ್ರಣ ಲಗ್ನ ಪತ್ರಿಕೆ amantrana
       answer:
         kn: ಡೌನ್‌ಲೋಡ್‌ಗಳ ಪುಟದ “ಮದುವೆ ಆಮಂತ್ರಣ ಪತ್ರಿಕೆ ಮಾದರಿಗಳು” ವಿಭಾಗದಲ್ಲಿ ನೋಡಬಹುದು ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು. ಮೊದಲ ಮಂತ್ರ ಮಾಂಗಲ್ಯ ವಿವಾಹದ ಕುವೆಂಪು ಅವರ ಕೈಬರಹದ ಲಗ್ನ ಪತ್ರಿಕೆಯನ್ನು ಕುರಿತು ಪುಟದಲ್ಲಿ ನೋಡಿ.
         en: View and download them in the “Sample Invitations” section of the Downloads page. The handwritten invitation of the very first Mantra Mangalya wedding is on the About page.
@@ -163,6 +179,7 @@
     - question:
         kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಲೋಗೋ ಬಳಸಬಹುದೇ?
         en: Can I use the Mantra Mangalya logo?
+      keywords: logo banner ಲೋಗೋ ಬ್ಯಾನರ್
       answer:
         kn: ಲೋಗೋ ಚಿತ್ರಗಳು ಡೌನ್‌ಲೋಡ್‌ಗಳ ಪುಟದ “ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಲೋಗೋ” ವಿಭಾಗದಲ್ಲಿ ಲಭ್ಯ. ಆಮಂತ್ರಣ ಪತ್ರಿಕೆ ಅಥವಾ ವೇದಿಕೆಯ ಬ್ಯಾನರ್‌ಗೆ ಅದನ್ನು ಬಳಸಬಹುದು.
         en: Logo images are in the “Mantra Mangalya Logo” section of the Downloads page. You can use it on your invitation or stage banner.
@@ -173,6 +190,7 @@
     - question:
         kn: ಬ್ಯಾನರ್ ಅಥವಾ ಫೋಟೋ ಫ್ರೇಮ್‌ಗೆ ಕುವೆಂಪು, ತೇಜಸ್ವಿ ಮೊದಲಾದವರ HD ಚಿತ್ರಗಳು ಎಲ್ಲಿ ಸಿಗುತ್ತವೆ?
         en: Where can I get HD photos of Kuvempu, Tejaswi and others for banners or photo frames?
+      keywords: hd photos pictures portraits frame banner kuvempu tejaswi ಚಿತ್ರ ಫ್ರೇಮ್
       answer:
         kn: ಡೌನ್‌ಲೋಡ್‌ಗಳ ಪುಟದ “ಮಹನೀಯರ ಚಿತ್ರಗಳು” ವಿಭಾಗದಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು. ಇನ್ನೂ ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಚಿತ್ರಗಳು ಬೇಕಿದ್ದರೆ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.
         en: Download them from the “Portraits of great personalities” section of the Downloads page. If you need even higher-quality photos, please contact us.
@@ -186,6 +204,7 @@
     - question:
         kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಮದುವೆಯ ವೀಡಿಯೊ, ಫೋಟೋಗಳನ್ನು ಎಲ್ಲಿ ನೋಡಬಹುದು?
         en: Where can I see videos and photos of Mantra Mangalya weddings?
+      keywords: video videos photos gallery watch youtube ವೀಡಿಯೊ ಫೋಟೋ
       answer:
         kn: “ಫೋಟೋ ಮತ್ತು ವೀಡಿಯೊ” ಪುಟದಲ್ಲಿ ವೀಡಿಯೊಗಳು ಮತ್ತು ಮದುವೆಯ ಫೋಟೋಗಳಿವೆ.
         en: The “Photos and videos” page has videos and wedding photos.
@@ -201,6 +220,7 @@
     - question:
         kn: ಮದುವೆಯ ನಂತರ ಏನು ಮಾಡಬೇಕು? ನೋಂದಣಿ ಬೇಕೇ?
         en: What to do after the wedding? Is registration needed?
+      keywords: register registration legal certificate documents government sub-registrar valid ನೋಂದಣಿ ಪ್ರಮಾಣಪತ್ರ ದಾಖಲೆ ಕಾನೂನು nondani
       answer:
         kn: ಮದುವೆಯನ್ನು ಹತ್ತಿರದ ಉಪನೋಂದಣಾಧಿಕಾರಿ ಕಚೇರಿಯಲ್ಲಿ ಅಧಿಕೃತವಾಗಿ ನೋಂದಣಿ ಮಾಡಿಸಿಕೊಳ್ಳಿ. ಬೇಕಾದ ದಾಖಲೆಗಳ ಪಟ್ಟಿಗಾಗಿ ಆ ಕಚೇರಿಯಲ್ಲಿ ವಿಚಾರಿಸಿ. ಕಾನೂನು ಮಾಹಿತಿಗೆ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಬಹುದು.
         en: Get the marriage officially registered at the nearest sub-registrar office, and check with that office for the list of documents required. You can contact us for legal information.
@@ -214,6 +234,7 @@
     - question:
         kn: ನನ್ನ ಮದುವೆಯ ಫೋಟೋ ಅಥವಾ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳುವುದು ಹೇಗೆ?
         en: How do I share my wedding photos or experience?
+      keywords: share experience upload send photos ಹಂಚಿಕೊಳ್ಳಿ ಅನುಭವ
       answer:
         kn: ಮದುವೆಯ ನಂತರ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಸಾಮಾಜಿಕ ಜಾಲತಾಣಗಳಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ. ಸರಳ ಮದುವೆಯ ಅರಿವು ಮೂಡಿಸಲು ಇದು ಸಹಾಯ ಮಾಡುತ್ತದೆ.
         en: After the wedding, share your details on social media and send us a message. It helps spread awareness about simple weddings.
@@ -227,6 +248,7 @@
     - question:
         kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಕುಟುಂಬ ಸಮುದಾಯಕ್ಕೆ ಸೇರುವುದು ಹೇಗೆ?
         en: How do I join the Mantra Mangalya community?
+      keywords: join community family member ಸಮುದಾಯ ಸೇರಿ ಬಳಗ
       answer:
         kn: ಸಮುದಾಯ ಪುಟದಲ್ಲಿ ಮಂತ್ರ ಮಾಂಗಲ್ಯ ದಂಪತಿಗಳ ಚಿತ್ರ, ಅನುಭವಗಳನ್ನು ನೋಡಬಹುದು. ಸೇರಲು ಸಂಪರ್ಕ ಪುಟದ ಮೂಲಕ ನಮಗೆ ಬರೆಯಿರಿ.
         en: The Community page shows photos and experiences of Mantra Mangalya couples. To join, write to us through the Contact page.
@@ -240,6 +262,7 @@
     - question:
         kn: ನನ್ನ ಪ್ರಶ್ನೆಗೆ ಇಲ್ಲಿ ಉತ್ತರ ಸಿಗಲಿಲ್ಲ, ಏನು ಮಾಡಲಿ?
         en: My question is not answered here. What should I do?
+      keywords: contact phone call email help ಸಂಪರ್ಕ ಕರೆ ಸಹಾಯ
       answer:
         kn: ಸಂಪರ್ಕ ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕಳುಹಿಸಿ; ನಾವು ಉತ್ತರಿಸುತ್ತೇವೆ. ಇನ್‌ಸ್ಟಾಗ್ರಾಂ ಮತ್ತು ಫೇಸ್‌ಬುಕ್‌ನಲ್ಲೂ ನಮ್ಮನ್ನು ತಲುಪಬಹುದು.
         en: Send your question through the Contact page and we will reply. You can also reach us on Instagram and Facebook.

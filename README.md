@@ -10,6 +10,7 @@ All pages are rebuilt. The steps to move mantramangalya.in here are in `docs/DEP
 | ------------------------------------------ | ----------------------------------------- |
 | Email, social links, backend URL, switches | `src/config/site.ts`                      |
 | Menu items                                 | `src/config/navigation.ts`                |
+| Wedding assistant                          | see `docs/CONTENT-GUIDE.md`               |
 | Topics in the query form                   | `src/config/topics.ts`                    |
 | Districts in the contact form              | `src/config/districts.ts`                 |
 | About page text                            | `src/content/about/kn.yaml` and `en.yaml` |
@@ -48,7 +49,7 @@ docs/                guides
 public/              files served as they are (icons, headers, redirects, email wording)
 src/
   assets/images/     photos; resized automatically during the build
-  components/        about/, contact/, layout/ (header, footer), ui/ (shared pieces)
+  components/        about/, assistant/, contact/, layout/ (header, footer), ui/ (shared pieces)
   config/            site settings, menu, form topics
   content/           page text and quotes (YAML)
   i18n/              labels in Kannada and English

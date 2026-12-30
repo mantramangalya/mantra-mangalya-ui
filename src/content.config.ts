@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
+import { planConditions } from './lib/plan.ts';
 
 const text = z.string().min(1);
 const paragraphs = z.array(text).min(1);
@@ -108,8 +109,39 @@ const faq = defineCollection({
     order: z.number(),
     title: bilingual,
     items: z
-      .array(z.object({ question: bilingual, answer: bilingual, links: z.array(link).default([]) }))
+      .array(
+        z.object({
+          question: bilingual,
+          keywords: z.string().default(''),
+          answer: bilingual,
+          links: z.array(link).default([]),
+        }),
+      )
       .min(1),
+  }),
+});
+
+const condition = z.enum(planConditions);
+
+const plan = defineCollection({
+  loader: listFile('src/content/assistant/plan.yaml'),
+  schema: z.object({
+    order: z.number(),
+    due: z.number().int().positive().optional(),
+    title: bilingual,
+    steps: z.literal('during').optional(),
+    items: z
+      .array(
+        z.object({
+          id: text,
+          when: condition.optional(),
+          title: bilingual,
+          text: bilingual.optional(),
+          note: bilingual.extend({ when: condition }).optional(),
+          link: link.optional(),
+        }),
+      )
+      .default([]),
   }),
 });
 
@@ -144,5 +176,6 @@ export const collections = {
   steps,
   marriageCode,
   faq,
+  plan,
   videos,
 };

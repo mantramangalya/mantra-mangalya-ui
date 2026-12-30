@@ -1,0 +1,136 @@
+# The plan made by the wedding assistant. Change the words or timings here.
+#
+# due:    days before the wedding by which the steps should be finished.
+#         A part without "due" (the day itself, and after) has no date of its own.
+# steps:  "during" copies the steps of the wedding day from ../guidance/steps.yaml.
+# when:   shows a step or note only for some answers:
+#         no-date, no-venue, no-reader, reader-help, many-guests
+# Keep each "id" unchanged, because visitors' ticks are saved under it.
+
+- id: early
+  due: 60
+  title:
+    kn: 2–3 ತಿಂಗಳ ಮೊದಲು
+    en: 2 to 3 months before
+  items:
+    - id: families
+      title:
+        kn: ಎರಡೂ ಕುಟುಂಬಗಳೊಂದಿಗೆ ಮಾತನಾಡಿ
+        en: Talk with both families
+    - id: no-dowry
+      title:
+        kn: ವರದಕ್ಷಿಣೆ, ವಧುದಕ್ಷಿಣೆ ಬೇಡವೆಂದು ಒಪ್ಪಿಕೊಳ್ಳಿ
+        en: Agree that there will be no dowry or bride-price
+    - id: date
+      when: no-date
+      title:
+        kn: ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ನಿರ್ಧರಿಸಿ
+        en: Decide the date and time
+      text:
+        kn: ಮುಹೂರ್ತ ನೋಡುವ ಅಗತ್ಯವಿಲ್ಲ. ಎಲ್ಲರಿಗೂ ಅನುಕೂಲವಾದ ದಿನ ಆರಿಸಿ.
+        en: No need to check muhurta. Pick a day that suits everyone.
+    - id: venue
+      when: no-venue
+      title:
+        kn: ಸರಳ ಸ್ಥಳ ಆರಿಸಿ
+        en: Choose a simple venue
+      text:
+        kn: ಮನೆ, ಸಣ್ಣ ಸಭಾಂಗಣ ಅಥವಾ ಮರದ ನೆರಳು ಸಾಕು.
+        en: Your home, a small hall or the shade of a tree is enough.
+      link: { to: /guidance/venues/, kn: ಸ್ಥಳಗಳನ್ನು ನೋಡಿ, en: See venues }
+
+- id: middle
+  due: 30
+  title:
+    kn: 1–2 ತಿಂಗಳ ಮೊದಲು
+    en: 1 to 2 months before
+  items:
+    - id: reader
+      when: no-reader
+      title:
+        kn: ವಿವಾಹ ಸಂಹಿತೆ ಓದುವವರನ್ನು ಗುರುತಿಸಿ
+        en: Find someone to read the marriage code
+      text:
+        kn: ಅತಿಥಿ ಅಥವಾ ಮನೆಯ ಹಿರಿಯರು ಓದಬಹುದು. ಪುರೋಹಿತರ ಅಗತ್ಯವಿಲ್ಲ.
+        en: A guest or a family elder can read it. No priest is needed.
+      note:
+        when: reader-help
+        kn: ಯಾರೂ ಸಿಗದಿದ್ದರೆ, ಕೆಳಗಿನ “ನಮ್ಮ ತಂಡಕ್ಕೆ ಕಳುಹಿಸಿ” ಮೂಲಕ ನಮಗೆ ತಿಳಿಸಿ.
+        en: If you cannot find anyone, tell us with “Send to our team” below.
+    - id: guests
+      title:
+        kn: ಅತಿಥಿಗಳ ಪಟ್ಟಿ ಮಾಡಿ
+        en: Make the guest list
+      note:
+        when: many-guests
+        kn: ಸುಮಾರು 200 ಅತಿಥಿಗಳು ಆದರ್ಶ. ಹೆಚ್ಚಿದ್ದರೂ ಅಡ್ಡಿಯಿಲ್ಲ, ಆದರೆ ಖರ್ಚು ಕಡಿಮೆ ಇರಲಿ.
+        en: About 200 guests is ideal. More is fine as long as costs stay low.
+    - id: invitation
+      title:
+        kn: ಆಮಂತ್ರಣ ಪತ್ರಿಕೆ ಸಿದ್ಧಪಡಿಸಿ
+        en: Make the invitation
+      link: { to: '/downloads/#invitations', kn: ಮಾದರಿಗಳನ್ನು ನೋಡಿ, en: See samples }
+
+- id: weeks
+  due: 14
+  title:
+    kn: 2–3 ವಾರಗಳ ಮೊದಲು
+    en: 2 to 3 weeks before
+  items:
+    - id: invite
+      title:
+        kn: ಆಮಂತ್ರಣ ಕಳುಹಿಸಿ
+        en: Send the invitations
+    - id: food
+      title:
+        kn: ಸರಳ ಊಟ ಮತ್ತು ಅಲಂಕಾರ ಯೋಜಿಸಿ
+        en: Plan simple food and decoration
+    - id: portraits
+      title:
+        kn: ಮಹನೀಯರ ಭಾವಚಿತ್ರಗಳನ್ನು ಮುದ್ರಿಸಿ
+        en: Print the portraits for the stage
+      link: { to: '/downloads/#photos', kn: ಚಿತ್ರಗಳನ್ನು ನೋಡಿ, en: See the portraits }
+
+- id: week
+  due: 7
+  title:
+    kn: 1 ವಾರ ಮೊದಲು
+    en: 1 week before
+  items:
+    - id: code
+      title:
+        kn: ವಿವಾಹ ಸಂಹಿತೆ ಮುದ್ರಿಸಿ
+        en: Print the marriage code
+      link: { to: /guidance/marriage-code/, kn: ವಿವಾಹ ಸಂಹಿತೆ ತೆರೆಯಿರಿ, en: Open the marriage code }
+    - id: confirm
+      title:
+        kn: ಸಂಹಿತೆ ಓದುವವರು, ಸಾಕ್ಷಿಗಳು ಮತ್ತು ಹಾರಗಳನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ
+        en: Confirm the reader, the witnesses and the garlands
+
+- id: day
+  title:
+    kn: ಮದುವೆಯ ದಿನ
+    en: Wedding day
+  steps: during
+
+- id: after
+  title:
+    kn: ಮದುವೆಯ ನಂತರ
+    en: After the wedding
+  items:
+    - id: register
+      title:
+        kn: ವಿವಾಹ ನೋಂದಣಿ ಮಾಡಿಸಿ
+        en: Register the marriage
+      text:
+        kn: ಬೇಕಾದ ದಾಖಲೆಗಳ ಬಗ್ಗೆ ಹತ್ತಿರದ ಉಪನೋಂದಣಾಧಿಕಾರಿ ಕಚೇರಿಯಲ್ಲಿ ವಿಚಾರಿಸಿ.
+        en: Ask the nearest sub-registrar office which documents you need.
+    - id: share
+      title:
+        kn: ನಿಮ್ಮ ಫೋಟೋ ಮತ್ತು ಅನುಭವ ಹಂಚಿಕೊಳ್ಳಿ
+        en: Share your photos and experience
+    - id: join
+      title:
+        kn: ಮಂತ್ರ ಮಾಂಗಲ್ಯ ಸಮುದಾಯ ಸೇರಿ
+        en: Join the Mantra Mangalya community
+      link: { to: /community/join/, kn: ಸಮುದಾಯ ಸೇರಿ, en: Join the community }

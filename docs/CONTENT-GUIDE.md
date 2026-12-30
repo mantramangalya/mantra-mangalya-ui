@@ -56,6 +56,20 @@ Remove the location from phone photos before adding them, because it can show wh
 After changing the marriage code, the Word file updates by itself. The PDF needs one more step on a
 computer with Chrome: `npm run build && npm run pdf`. The tests fail if this is forgotten.
 
+## Change the wedding assistant
+
+| What                                  | Where                                                    |
+| ------------------------------------- | -------------------------------------------------------- |
+| Steps and timings of the wedding plan | `src/content/assistant/plan.yaml` (`due` is days before) |
+| Answers to typed questions            | `src/content/guidance/faq.yaml`                          |
+| Menu, planner questions, buttons      | `assistant` in `src/i18n/kn.json` and `en.json`          |
+| Venues and guests                     | the Google Sheet                                         |
+
+The assistant does not use AI. It compares the typed words with each question and its `keywords` in
+`faq.yaml`. When people ask something in other words, add those words to `keywords`.
+
+A plan sent with "Send to our team" arrives in the Queries tab like any other query.
+
 ## Change the Community page
 
 Messages from couples and other people are in the **CommunityMessages** tab of the Google Sheet.

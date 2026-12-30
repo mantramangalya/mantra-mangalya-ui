@@ -79,6 +79,22 @@ export async function loadList<K extends keyof Lists>(
   }
 }
 
+/**
+ * True when a district typed in the sheet belongs to the chosen one. "Bengaluru" alone matches each
+ * of the Bengaluru districts, because the sheet has rows that say only that.
+ */
+export const inDistrict = (value: unknown, chosen: { en: string; kn: string }): boolean => {
+  const typed = String(value ?? '')
+    .trim()
+    .toLowerCase();
+  return (
+    typed !== '' &&
+    [chosen.en.toLowerCase(), chosen.kn].some(
+      (name) => name === typed || name.startsWith(`${typed} `),
+    )
+  );
+};
+
 const PHONE = /(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}|0\d{2,4}[\s-]?\d{6,8}/g;
 
 /** Phone numbers inside a contact text, ready for a tel: link. */

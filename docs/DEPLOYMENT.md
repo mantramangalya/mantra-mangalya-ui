@@ -29,6 +29,18 @@ The name must match `name` in `wrangler.jsonc`. The site then opens at `https://
 - Send one query and one call back request, check both rows in the Google Sheet, then delete them.
 - Check that the confirmation email arrives.
 
+## Test a branch before it goes live
+
+Every branch other than `main` gets its own test address. The live website does not change.
+
+1. In Cloudflare: **Workers & Pages** > `mantra-mangalya-ui` > **Settings** > **Build** > **Branch control**. Preview builds must be on, and the production branch must be `main`.
+2. The preview command is `npx wrangler preview`. It needs the `previews` line in `wrangler.jsonc`.
+3. Push to the branch. The address is `https://<branch>-mantra-mangalya-ui.<your-subdomain>.workers.dev`.
+
+Test addresses are hidden from search engines and not counted as visitors, but forms there are saved to the **real** Google Sheet. Use the name "Test" and delete the row afterwards.
+
+To publish, merge the branch into `main`.
+
 ## Domain
 
 DNS for mantramangalya.in is managed in Cloudflare. The domain stays registered at Hostinger.

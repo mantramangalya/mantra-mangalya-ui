@@ -1,0 +1,506 @@
+---
+/**
+ * The wedding assistant window. Only the empty window is part of each page; its text and code are
+ * loaded when a visitor opens it.
+ */
+import Field from '@/components/contact/Field.astro';
+import { sortedDistricts } from '@/config/districts';
+import { getDictionary, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const districtOptions = [
+  { value: '', label: t.form.placeHint },
+  ...sortedDistricts(locale).map(({ en, label }) => ({ value: en, label })),
+];
+---
+
+<section
+  class="assistant"
+  id="assistant"
+  role="dialog"
+  aria-labelledby="assistant-title"
+  data-source={`/assistant/${locale}.json`}
+  hidden
+>
+  <header>
+    <h2 id="assistant-title">{t.assistant.title}</h2>
+    <button
+      type="button"
+      data-size
+      aria-label={t.assistant.maximise}
+      title={t.assistant.maximise}
+      data-smaller={t.assistant.smaller}
+      data-maximise={t.assistant.maximise}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="grow" d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path>
+        <path class="shrink" d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"></path>
+      </svg>
+    </button>
+    <button type="button" data-close aria-label={t.assistant.minimise} title={t.assistant.minimise}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14"></path>
+      </svg>
+    </button>
+  </header>
+  <div class="log" data-log tabindex="-1">
+    <p data-loading>{t.assistant.loading}</p>
+    <div data-load-failed hidden>
+      <p>{t.assistant.loadError}</p>
+      <button class="option" type="button" data-retry>
+        {t.assistant.tryAgain}
+      </button>
+    </div>
+  </div>
+  <form class="ask" data-ask>
+    <input
+      type="text"
+      name="question"
+      maxlength="200"
+      autocomplete="off"
+      enterkeyhint="send"
+      aria-label={t.assistant.input}
+      placeholder={t.assistant.input}
+    />
+    <button class="button" type="submit">
+      {t.assistant.send}
+    </button>
+  </form>
+
+  <template id="assistant-form">
+    <form class="send" novalidate>
+      <Field
+        id="assistant-name"
+        name="name"
+        rule="name"
+        label={t.form.name}
+        autocomplete="name"
+        maxlength={30}
+      />
+      <Field
+        id="assistant-phone"
+        name="phone"
+        rule="phone"
+        label={t.form.phone}
+        hint={t.form.phoneHint}
+        type="tel"
+        autocomplete="tel-national"
+      />
+      <Field
+        id="assistant-email"
+        name="email"
+        rule="email"
+        label={t.form.email}
+        type="email"
+        autocomplete="email"
+      />
+      <Field
+        id="assistant-place"
+        name="place"
+        rule="place"
+        label={t.form.place}
+        type="select"
+        options={districtOptions}
+      />
+      <Field
+        id="assistant-help"
+        name="help"
+        rule="help"
+        label={t.assistant.sendMessage}
+        type="textarea"
+        rows={3}
+        maxlength={200}
+      />
+      <div class="trap" aria-hidden="true">
+        <label>
+          Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <p class="small">{t.form.consent}</p>
+      <button class="button" type="submit" disabled>
+        {t.assistant.sendTeam}
+      </button>
+      <p class="result" data-result role="status" tabindex="-1"></p>
+    </form>
+  </template>
+</section>
+
+<script>
+  import '@/scripts/assistant-window';
+</script>
+
+<style is:global>
+  .assistant {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+    height: 80dvh;
+    border: 1px solid var(--maroon);
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: var(--paper);
+    overflow: hidden;
+    line-height: 1.6;
+  }
+
+  .assistant[hidden],
+  .assistant [hidden] {
+    display: none;
+  }
+
+  .assistant[data-full] {
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .assistant > header {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex: none;
+    padding: 0.35rem 0.5rem 0.35rem 1rem;
+    border-bottom: 4px solid var(--marigold);
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  .assistant > header h2 {
+    flex: 1;
+    color: inherit;
+    font-size: var(--step-1);
+  }
+
+  .assistant > header button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .assistant > header button:hover {
+    background: var(--maroon-dark);
+  }
+
+  .assistant > header svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .assistant:not([data-full]) .shrink,
+  .assistant[data-full] .grow {
+    display: none;
+  }
+
+  .assistant .log {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .assistant .log:focus,
+  .assistant .turn:focus {
+    outline: none;
+  }
+
+  .assistant .turn {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .assistant .says {
+    justify-self: start;
+    max-width: 38rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 2px 0.75rem 0.75rem;
+    background: var(--petal);
+  }
+
+  .assistant .typed {
+    justify-self: end;
+    max-width: 85%;
+    margin-bottom: 1.25rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.75rem 2px 0.75rem 0.75rem;
+    background: var(--leaf);
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+
+  .assistant .row {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .assistant .small {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  .assistant h3 {
+    color: var(--maroon);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .assistant .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .assistant .option {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1.5px solid var(--maroon);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--maroon);
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .assistant .option:hover {
+    background: var(--petal);
+  }
+
+  .assistant .option.strong {
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  .assistant .option.strong:hover {
+    background: var(--maroon-dark);
+  }
+
+  .assistant .option.plain {
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .assistant .pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem;
+  }
+
+  .assistant .pick label {
+    flex: 1 1 12rem;
+    font-weight: 600;
+  }
+
+  .assistant .pick input,
+  .assistant .pick select,
+  .assistant .ask input {
+    display: block;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #8a7b75;
+    border-radius: 4px;
+    background: var(--paper);
+  }
+
+  .assistant .problem {
+    flex-basis: 100%;
+    color: var(--error);
+  }
+
+  .assistant .problem:empty {
+    display: none;
+  }
+
+  .assistant .ask {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem max(0.6rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+
+  .assistant .ask input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .assistant .ask .button {
+    flex: none;
+    padding: 0.4rem 1.1rem;
+  }
+
+  /* The plan */
+  .assistant .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.1rem 1rem;
+  }
+
+  .assistant .facts dt {
+    color: var(--ink-soft);
+  }
+
+  .assistant .facts dd {
+    font-weight: 600;
+  }
+
+  .assistant .part {
+    margin-top: 0.5rem;
+    padding-left: 0.9rem;
+    border-left: 4px solid var(--marigold);
+  }
+
+  .assistant .part.now {
+    border-color: var(--maroon);
+  }
+
+  .assistant .part li {
+    padding-block: 0.3rem;
+  }
+
+  .assistant .part label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .assistant .part input {
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--leaf);
+  }
+
+  .assistant .part input:checked + span {
+    color: var(--ink-soft);
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+
+  .assistant .more {
+    padding-left: 1.95rem;
+    font-size: 1rem;
+  }
+
+  .assistant .venue {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .assistant .venue a {
+    display: inline-block;
+    margin-right: 1.25rem;
+    padding-block: 0.3rem;
+    font-weight: 600;
+  }
+
+  .assistant .send {
+    display: grid;
+    gap: 1rem;
+    max-width: 32rem;
+  }
+
+  .assistant .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .assistant .result:empty {
+    display: none;
+  }
+
+  .assistant .result {
+    padding: 0.8rem 1rem;
+    border-left: 5px solid var(--leaf);
+    background: #eaf4ec;
+  }
+
+  .assistant .result[data-failed] {
+    border-color: var(--error);
+    background: #fdeceb;
+  }
+
+  @media (min-width: 40rem) {
+    .assistant {
+      inset: auto 1.25rem 1.25rem auto;
+      width: 27rem;
+      height: min(42rem, calc(100vh - 2.5rem));
+      border-radius: 0.75rem;
+    }
+
+    .assistant[data-full] {
+      inset: 1.25rem;
+      width: auto;
+      height: auto;
+      border-radius: 0.75rem;
+    }
+
+    /* Comfortable line length when the window fills the screen. */
+    .assistant[data-full] .log,
+    .assistant[data-full] .ask {
+      padding-inline: max(1.25rem, calc((100% - 48rem) / 2));
+    }
+  }
+
+  @media print {
+    .assistant {
+      display: none;
+    }
+
+    /* "Print" in the assistant prints only the plan. */
+    [data-print-plan] main,
+    [data-print-plan] .assistant > header,
+    [data-print-plan] .assistant .ask,
+    [data-print-plan] .assistant .options,
+    [data-print-plan] .assistant .part button,
+    [data-print-plan] .assistant .small,
+    [data-print-plan] .assistant .log > :not([data-plan]) {
+      display: none !important;
+    }
+
+    [data-print-plan] .assistant {
+      position: static;
+      display: block;
+      width: auto;
+      height: auto;
+      border: 0;
+      overflow: visible;
+    }
+
+    [data-print-plan] .assistant .log {
+      padding: 0;
+      overflow: visible;
+    }
+
+    [data-print-plan] .assistant .part {
+      break-inside: avoid;
+    }
+  }
+</style>

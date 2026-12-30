@@ -1,3 +1,5 @@
+import type { Locale } from '../i18n';
+
 /**
  * Districts in the contact form. Each language shows them in alphabetical order.
  * `en` is what is saved in the "Place" column of the Google Sheet, so avoid renaming it.
@@ -38,3 +40,10 @@ export const districts = [
 
 /** Always shown last, for people living elsewhere. */
 export const outsideKarnataka = { en: 'Outside Karnataka', kn: 'ಕರ್ನಾಟಕದ ಹೊರಗೆ' } as const;
+
+/** All choices for a drop-down: alphabetical in the page's language, "Outside Karnataka" last. */
+export const sortedDistricts = (locale: Locale) =>
+  [
+    ...[...districts].sort((a, b) => a[locale].localeCompare(b[locale], locale)),
+    outsideKarnataka,
+  ].map(({ en, kn }) => ({ en, kn, label: locale === 'kn' ? kn : en }));

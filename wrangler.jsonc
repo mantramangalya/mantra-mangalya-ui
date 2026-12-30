@@ -2,6 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   // The name becomes the test address: https://mantra-mangalya-ui.<your-subdomain>.workers.dev
   "name": "mantra-mangalya-ui",
+  // Lets Cloudflare build a separate test address for every branch other than main.
+  "previews": {},
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
